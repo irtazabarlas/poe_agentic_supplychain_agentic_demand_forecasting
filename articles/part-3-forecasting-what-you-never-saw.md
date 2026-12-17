@@ -6,6 +6,7 @@
 
 - Part 2 set up four versions of a demand model. They differ only in how a sold-out day is treated in training. This part scores them.
 - Treating sales as demand left my forecast about 4% too low overall, and 6.6% too low on weekends.
+- The shortfall is not a quirk of the Poisson model. Linear regression, random forest and gradient boosting, trained on sales, all ran 4% to 5% low too.
 - Using the time of the last sale brought the error down to the level of a model trained on the true demand. That is a result on simulated data with a clean timestamp, so I would not take it at face value yet.
 - Scored against recorded sales, the worst method looked the best. The books cannot see this problem.
 - A single number is not enough to decide how much to ship, so I added a range. The cost of a lost sale against the cost of a leftover case sets how much of the range to cover: about 92% of days.
@@ -23,7 +24,7 @@ Now I score them. At the end I add a range to the forecast, because an order nee
 
 ## How I scored them
 
-I trained on the first 17 months, January 2024 to May 2025, and tested on the last 7, June to December 2025, which includes a summer. A product sold out in a store on 17.7% of days in training and 17.3% in testing. The forecasts use the weather forecast, not the actual weather, because that is all a planner has the evening before.
+I trained on the training set from Part 2, the first 17 months, January 2024 to May 2025, and scored on the test set, the last 7, June to December 2025, which includes a summer. The test months were not used to choose or tune anything. A product sold out in a store on 17.7% of days in training and 17.3% in testing. The forecasts use the weather forecast, not the actual weather, because that is all a planner has the evening before.
 
 ## What the models learned
 
@@ -51,7 +52,39 @@ The damage did not concentrate in heat waves. Forecasts were about as low on hea
 
 The weekend result matches the first look at the data in Part 2. Weekend shelves run short, so stores lost 6.3% of weekend demand against 2.2% on weekdays, and that is where raw sales mislead most.
 
-I repeated the whole experiment on five newly generated datasets. The order never changed. Treating sales as demand always did worst and "at least" came second. The time of last sale was always the best of the three real methods, within 0.1 points of the true-demand model.
+I repeated the whole experiment on the five independent validation sets from Part 2, five newly generated datasets that played no part in any choice. The order never changed. Treating sales as demand always did worst and "at least" came second. The time of last sale was always the best of the three real methods, within 0.1 points of the true-demand model.
+
+## Is it the model, or the data?
+
+A fair objection is that the 4% shortfall is a quirk of the Poisson model. So I took the four candidates from Part 2 with their frozen settings, trained each on sales and on true demand, and scored them on the test months and on the five independent datasets.
+
+```
+Bias against true demand, test months
+                       trained on sales    trained on true demand
+Linear regression           -4.8%                -1.0%
+Log-linear Poisson          -4.0%                -0.1%
+Random forest               -4.4%                -0.7%
+Gradient boosting           -3.9%                +0.1%
+7-day average               -2.9%                   -
+```
+
+Every family trained on sales ran 3.9% to 4.8% low. Every family trained on true demand landed within one point of zero. The five independent datasets agree: trained on sales, all four ran between 3.9% and 5.6% low, and trained on true demand, between 1.5% low and 0.1% high. The shortfall comes from the data, not from the model.
+
+The families differ in accuracy, and most of all on hot days, where the training data is thinnest. Only 2.3% of training days reach 33°C.
+
+```
+                     error vs true demand       bias on days of 33°C and above
+                     sales    true demand         sales      true demand
+Linear regression     8.8%       8.1%            -13.6%         -9.6%
+Log-linear Poisson    5.3%       3.5%             -4.2%         +0.6%
+Random forest         9.5%       9.1%            -10.4%         -4.8%
+Gradient boosting     6.3%       5.1%             -7.7%         -0.6%
+7-day average        17.5%          -            -21.9%            -
+```
+
+The straight line cannot follow the curve of heat, and the two tree models have few hot days to learn from. The Poisson model has the lowest error and the smallest hot-day bias, and gradient boosting is second. On the independent datasets the order of average error was the same: 5.4% for Poisson, 6.7% for boosting, 9.4% for the straight line and 10.4% for the forest, all trained on sales.
+
+I would read the gap between Poisson and boosting with care. The simulator builds demand the way the Poisson model assumes, so Poisson has a home advantage that real data would not give it. No test day is hotter than the hottest training day, which is 41°C, so the flat tail of the tree models is not tested here either. The finding that travels is the first one: the bias comes from the sold-out days, so no choice of model removes it.
 
 ## The books cannot see it
 
@@ -98,13 +131,13 @@ The estimate came out at r = 21.6. The simulation uses 25, so the planner-visibl
 ## What I would not claim
 
 - The data and the stores are simulated.
-- The models are deliberately simple. Fancier models are outside this series.
+- The family comparison used small tuning grids, and the simulator is built the way the Poisson model assumes, so its lead over gradient boosting is likely larger here than it would be on real data.
 - The range assumes one fixed amount of day-to-day wobble for every store and product. Real demand may not behave that way.
 - The best method depends on assumptions that real data may not meet.
 - Both costs, $6 and $0.50, are made up.
 
 ## Summary
 
-Sales are a poor stand-in for demand. Training on them left my forecast about 4% low overall and 6.6% low on weekends. Treating a sold-out day as "at least that much" helped, and using the time of the last sale helped more, though that result rests on assumptions I made. Checking forecasts against sales history cannot reveal the problem, and slightly favors the wrong model. The forecast also needs a range, and the costs of a lost sale and a leftover case say how much of it to cover.
+Sales are a poor stand-in for demand. Training on them left my forecast about 4% low overall and 6.6% low on weekends. Treating a sold-out day as "at least that much" helped, and using the time of the last sale helped more, though that result rests on assumptions I made. The shortfall comes from the data: four different model families trained on sales all ran low, and all four were close to right when trained on true demand. Checking forecasts against sales history cannot reveal the problem, and slightly favors the wrong model. The forecast also needs a range, and the costs of a lost sale and a leftover case say how much of it to cover.
 
 Next, in Part 4: turn the forecast into an order, replay seven months on a digital twin of the shelf, and see where the saving comes from.

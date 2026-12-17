@@ -1,0 +1,7 @@
+family,min_samples_leaf,error_vs_sales_pct,max_iter,max_leaf_nodes
+forest,5.0,20.69671194391723,,
+forest,20.0,20.662832104009304,,
+forest,50.0,21.984167231605735,,
+boosting,,19.806355914078438,100.0,15.0
+boosting,,20.056813996554425,300.0,15.0
+boosting,,19.964572229227763,100.0,31.0

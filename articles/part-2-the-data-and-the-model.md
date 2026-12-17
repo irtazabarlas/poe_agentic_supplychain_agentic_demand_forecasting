@@ -7,7 +7,8 @@
 - In Part 1 I said a sold-out shelf hides demand. To measure how much, I need data where I know the hidden part.
 - So the data is simulated: 73,100 rows, one per product per store per day. I made up the stores, so I know what shoppers wanted on every day.
 - It has patterns I planted. Water sells far more in the heat and juice barely moves. Promotions arrive with summer. Weekend shelves run dry.
-- The model is simple. Expected cases for a day are a store's usual level, times a weekend boost, a heat boost and a promotion boost. The whole thing is under 100 lines of Python.
+- I compare four model families (linear regression, log-linear Poisson, random forest, gradient boosting) on stated criteria, with the train, test and independent validation sets defined up front. The log-linear Poisson model wins, and I say what that comparison favors.
+- The chosen model is simple. Expected cases for a day are a store's usual level, times a weekend boost, a heat boost and a promotion boost. The whole thing is under 100 lines of Python.
 - I compare four ways of treating a sold-out day in training. Each one changes a single line. Part 3 scores them.
 
 ## Where we are
@@ -65,11 +66,92 @@ The right chart shows when the shelf ran out. The middle of the distribution is 
 
 For water, 2% to 3% of demand goes missing on ordinary days. Above 35°C it is 11.2%. That is what the models have to see through.
 
+## Choosing the model
+
+Which model to use is a decision with criteria, not a default. Four candidates cover the usual ground. I settled on one of them first, on the first two criteria below, and then ran the comparison to check the call. The data splits are fixed before any model is scored.
+
+### The candidates
+
+**Linear regression.** Draws a straight line through cases against temperature, with the other inputs added on. Each degree adds the same number of cases. It is fast and easy to read. It assumes effects add, and it can predict a negative number of cases.
+
+**Log-linear Poisson regression.** Models the logarithm of expected cases as a sum of effects, so the effects multiply: each degree multiplies demand by the same percentage, and a weekend multiplies it by a fixed boost. It assumes cases sold follow a Poisson distribution, the standard model for counts. It never predicts a negative number. Every weight reads as a percentage, such as "a weekend adds 20%." It is fit by maximum likelihood, which matters later: the likelihood can be rewritten for a day when the shelf sold out and demand was only "at least" what sold.
+
+**Random forest.** Hundreds of decision trees, each asking yes-or-no questions about the day ("above 26°C? a weekend?") and averaging the cases of similar days. The forest averages the trees. It finds interactions without being told. Its prediction is a staircase, and it cannot go beyond the cases it saw.
+
+**Gradient boosting.** Trees built one after another, each correcting the errors of the ones before. This is the family behind XGBoost and LightGBM, and it is often the strongest choice on tables of data. It can use a Poisson loss. It has more settings to tune. I ran scikit-learn's version, `HistGradientBoostingRegressor`. I did not run XGBoost or LightGBM themselves.
+
+Two other families are common here, and I did not run either. Classical time-series models (ARIMA, exponential smoothing, Prophet) fit one series from its own history, and this problem has 100 series driven by weather and promotions. Neural networks (LSTMs, Temporal Fusion Transformers) usually need more history than the 731 days each series has.
+
+![Four panels with the same water data for one store: a straight line for linear regression, a rising curve for log-linear Poisson, and two staircases for random forest and gradient boosting that go flat after the hottest day used for fitting](images/part2-model-shapes.png)
+
+*Simulated data. One store, water, weekdays, no promotion, temperature as the only input. Each model is fit on days up to 28°C to show what it does past the data. The real runs fit on all training months, where the hottest day is 41°C.*
+
+### Defining the data sets
+
+Every split is in time order. Earlier months fit a model and later months score it, because a forecast never sees the future.
+
+![Timeline of the main dataset: a fit period of 14 months, a selection period of 3 months and a test period of 7 months, with the first two together labeled the training set. Below it, five independent datasets, each with 17 months of training and 7 of test](images/part2-data-splits.png)
+
+- **Fit set:** 1 January 2024 to 28 February 2025 (42,500 rows). Candidates learn from it while I choose between them.
+- **Selection set:** 1 March to 31 May 2025 (9,200 rows). I choose the family and tune its settings here. It has no other use.
+- **Training set:** the fit and selection sets together, 17 months (51,700 rows). The final model is refit on all of it.
+- **Test set:** 1 June to 31 December 2025 (21,400 rows). It includes a summer. It is scored after the choice is frozen, and it is never used to choose or tune anything.
+- **Independent validation sets:** five newly generated datasets, seeds 1 to 5. Each is a different random world with the same rules. Same code, same frozen choices, trained on the first 17 months and scored on the last 7, once each. Nothing was chosen or tuned on them.
+
+In the code, the whole protocol is three dates:
+
+```python
+FIT_END, SELECTION_END = pd.Timestamp("2025-02-28"), pd.Timestamp("2025-05-31")
+TEST_START = pd.Timestamp("2025-06-01")
+```
+
+Two limits apply. The selection months are spring, with no day at 33°C or above, so they cannot say how a model behaves in a heat wave. And only the simulation lets me score against true demand. A real team has sales and nothing else.
+
+### The criteria
+
+I wrote these before looking at any scores.
+
+1. **It can take the sold-out treatments.** This is pass or fail. The experiment compares four ways of treating a sold-out day, including "demand was at least this much." A family that cannot express that cannot run the experiment. Replacing the target works in any family. Only the Poisson model takes a censored likelihood as it stands. A boosting model would need a custom loss, which I did not build.
+2. **The shape fits the data.** Counts, never negative, effects that multiply.
+3. **Error on the selection set.** I measure it two ways: against recorded sales, which is the only score a real team has, and against true demand, which only the simulation has.
+4. **Readable effects.** I need to check that the model recovers what I planted, such as the +20% weekend boost for water. That needs weights I can read.
+5. **Behavior on hot days.** The selection months cannot judge this, so I report it on the test set and do not use it to choose.
+6. **Cost.** Fit time and the number of settings to tune.
+
+### How the candidates did
+
+Each family was fit on the fit set and scored on the selection set. Forest and boosting each tried three settings, and I kept the one with the lowest error against sales. The 7-day average is the forecast behind today's ordering rule, shown for reference. The last column trains on true demand, which only a simulation allows, to show what each family can do when sold-out days do not distort the target.
+
+```
+Selection months, March to May 2025
+                     error vs sales     error vs true demand      error vs true demand
+                     (what a team       trained on sales          trained on true demand
+                      can measure)
+Linear regression        20.5%              6.5%                      6.4%
+Log-linear Poisson       19.4%              5.0%                      3.5%
+Random forest            20.7%              7.6%                      7.2%
+Gradient boosting        19.8%              5.8%                      4.7%
+7-day average            23.3%             15.0%                        -
+```
+
+Against recorded sales, the four families sit within about 1.3 points of each other. That spread is small because day-to-day noise is large, about 19% on any forecast. Against true demand the gaps are clearer. The Poisson model has the lowest error, boosting is second, and the forest is behind even the straight line, probably because it chases noise in a target this jumpy. Against true demand, all four beat the 7-day average by a wide margin.
+
+### The choice
+
+I chose the log-linear Poisson model. Criterion 1 decides it, and criteria 2 to 4 agree: it takes the censored treatment as it stands, its shape matches counts that multiply, and its weights are percentages I can compare with what I planted. On criterion 3 it is also the most accurate of the four. On criterion 6 it has nothing to tune and fits in a fraction of a second.
+
+Two caveats belong next to that choice.
+
+- **It has a home advantage.** My simulator builds demand as store size times a weekend boost times a heat boost times a promotion boost, with gamma-Poisson noise. That is the shape the Poisson model assumes. Real demand has interactions that I did not simulate, such as a store that responds to heat more than the others, and on real data gradient boosting could match or beat it.
+- **The tuning was light.** Three settings each for forest and boosting is a small grid.
+
+Gradient boosting is the runner-up, and the first model I would try on real data. Part 3 scores all four frozen choices on the test set and the five independent datasets.
+
 ## How to model this
 
 A demand model answers one question: how many cases will this store sell of this product tomorrow? The inputs are the things a planner knows the evening before.
 
-I kept the model simple on purpose. The expected number of cases for a day is built from four pieces:
+That model is simple on purpose. The expected number of cases for a day is built from four pieces:
 
 - **The store.** Each store gets its own base level, since a big store sells more than a small one.
 - **The weekend.** Saturday and Sunday get a boost.
@@ -193,9 +275,10 @@ def fit_all_methods(rows, truth_rows, stores):
 ## What I would not claim
 
 - The data and the stores are simulated.
-- The model is deliberately simple. Fancier models are outside this series.
+- I did not run XGBoost or LightGBM themselves (scikit-learn's gradient boosting stands in), nor neural networks or classical time-series models.
+- My simulator builds demand the way the Poisson model assumes, so the comparison favors it. The tuning grids for forest and boosting were small.
 - The Poisson assumption says day-to-day noise is milder than it is in my simulation. A model that allowed for spikier days might behave differently.
-- I have scored nothing yet. That is Part 3.
+- The four treatments of a sold-out day are scored in Part 3.
 
 ## Summary
 
