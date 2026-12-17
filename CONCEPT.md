@@ -71,7 +71,7 @@ Modules 4 to 6 follow Phase 2.
 
 ## Before building
 
-Interview the people who make the decision (the lesson from the gateway project). With no access to a real bottler, write down the assumed planner, dispatcher and store manager, what each decides, and what each would distrust. Label these as assumptions in anything published.
+Interview the people who make the decision. With no access to a real bottler, write down the assumed planner, dispatcher and store manager, what each decides, and what each would distrust. Label these as assumptions in anything published.
 
 ## Learnings log
 
