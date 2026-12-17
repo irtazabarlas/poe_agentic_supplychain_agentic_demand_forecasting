@@ -4,19 +4,19 @@
 
 ## TL;DR
 
-- I am using one supply chain problem to study AI and agentic design patterns.
+- This series works through one supply chain problem to show where AI and agentic design patterns fit around a real decision.
 - The problem: how many drinks to send to each store when the weather and promotions keep changing demand.
 - Sales data misleads. A sold-out shelf records what was stocked, not what people wanted.
 - A better forecast is only half the job. The order also depends on what each mistake costs.
-- My data is simulated, and I have not built the agents yet. This series is me working it out.
+- The data is simulated and labeled that way. Agents arrive in Part 5, once the forecast, the costs and the simulator they depend on are in place.
 
-## Why I am writing this series
+## What this series covers
 
-I want to learn how AI and agentic design patterns work on a real kind of problem, not a toy chat demo. I picked the supply chain because decisions there have clear consequences. A shelf is empty or it isn't.
+Most agent demos are chat demos. This series puts AI and agentic design patterns on a real kind of problem: deciding how much to ship to each store. I use the supply chain because decisions there have clear consequences. A shelf is empty or it isn't.
 
 By an agentic design pattern, I mean a repeatable way of arranging a language model, software tools and people to get a job done. One model calling a forecasting tool is a simple example. A planner approving what an agent suggests is another.
 
-Before adding agents, I need to understand the job. That is what this first part is about.
+The order of work matters. Agents go on top of a sound decision, not in place of one. So the series starts with the job itself, which is what this first part covers.
 
 ## The problem
 
@@ -28,7 +28,7 @@ Picture the first Sunday of a heat wave. By mid-afternoon a neighborhood store h
 
 That evening the system records what the store sold. It records nothing about what the store could have sold. Next week, a forecast reads that number and treats it as what people wanted.
 
-I built a small simulated beverage business to study this: 20 stores, 5 products and 2 years of daily records. On one hot Sunday, shoppers wanted 1,802 cases of water across the 20 stores. The stores sold 1,497.
+I built a small simulated beverage business so the effect can be measured: 20 stores, 5 products and 2 years of daily records. On one hot Sunday, shoppers wanted 1,802 cases of water across the 20 stores. The stores sold 1,497.
 
 ![Line chart of water cases wanted and water cases sold across 20 stores over twelve days, with the gap widest on the first day of a heat wave](images/wanted-vs-sold.png)
 
@@ -44,13 +44,13 @@ Drinks move from a plant to a distribution center, onto trucks, onto a shelf and
 
 The order goes in tonight. The truck arrives tomorrow morning. The weather does what it likes.
 
-Both mistakes cost money. If I send too little, I lose sales and maybe a customer. If I send too much, cases sit in the back room, using space and cash that another product needed.
+Both mistakes cost money. Send too little, and the business loses sales and maybe a customer. Send too much, and cases sit in the back room, using space and cash that another product needed.
 
 ## Why more data does not fix it
 
-My first instinct would be to collect more history and train a better model. That helps less than I would expect, because the history is bent.
+The usual response is to collect more history and train a better model. That helps less than expected, because the history is bent.
 
-The name for this is **censored demand**. When stock runs out, the record shows the stock, not the demand. The busiest days are the ones I most need to learn from, and they are the ones I see least clearly.
+The name for this is **censored demand**. When stock runs out, the record shows the stock, not the demand. The busiest days are the ones a forecast most needs to learn from, and the ones it sees least clearly.
 
 ![Loop: the shelf sells out, sales record only what was stocked, the forecast learns too low a number, and the next order is too small](images/censored-demand-loop.png)
 
@@ -58,13 +58,13 @@ In my simulation, with a simple ordering rule, a product sold out in a store on 
 
 ## A good forecast is not yet a good decision
 
-Say I fix the data and predict average demand perfectly. Should I stock the average?
+Say the data is fixed and the model predicts average demand perfectly. Should the order equal the average?
 
-Usually not. On many days people will want more than average, and I will run short. Whether I can live with that depends on the costs. If running out hurts much more than a few extra cases, I should carry more than the average. If leftovers are the expensive part, I should carry less.
+Usually not. On many days people will want more than average, and the shelf will run short. Whether that is acceptable depends on the costs. If running out hurts much more than a few extra cases, carry more than the average. If leftovers are the expensive part, carry less.
 
 The forecast feeds the decision. It does not make it.
 
-## How I plan to solve it
+## How I approach it
 
 I start at the decision and work backwards.
 
@@ -72,7 +72,7 @@ I start at the decision and work backwards.
 
 **1. Name the decision.** Who orders, how often, and when does the truck arrive? A model that answers some other question will be ignored.
 
-**2. Price the mistakes.** What does a missing case cost, and what does a leftover case cost? I would rather have rough numbers the business agrees with than precise ones nobody believes.
+**2. Price the mistakes.** What does a missing case cost, and what does a leftover case cost? Rough numbers the business agrees with beat precise ones nobody believes.
 
 **3. Estimate demand, not sales.** A sold-out day means "at least this much." The time the last case sold hints at how much more was wanted.
 
@@ -82,7 +82,7 @@ I start at the decision and work backwards.
 
 ## Where the agents come in
 
-My starting view is that the arithmetic belongs in ordinary models and optimizers. Agents are useful around them: gathering context, reading a planner's note, running a scenario, explaining a recommendation and asking for approval. I want to test that view, not assume it.
+The arithmetic belongs in ordinary models and optimizers. Agents earn their place around them: gathering context, reading a planner's note, running a scenario, explaining a recommendation and asking for approval. The rest of the series builds that split and tests it.
 
 - **Part 2:** the simulated data and a simple demand model, and four ways of training it.
 - **Part 3:** estimating demand when the shelf was empty, and giving the forecast a range.
@@ -92,6 +92,6 @@ My starting view is that the arithmetic belongs in ordinary models and optimizer
 
 ## Summary
 
-A sold-out shelf hides demand, so a model trained on sales can learn the wrong number. Even a correct forecast does not say how much to send; the costs of running short and running over do. So I will start from the decision, estimate real demand, test in a simulator, and add agents where they help people decide.
+A sold-out shelf hides demand, so a model trained on sales can learn the wrong number. Even a correct forecast does not say how much to send; the costs of running short and running over do. So the approach is to start from the decision, estimate real demand, test in a simulator, and add agents where they help people decide.
 
-One lesson I learned the hard way: talk to the people who make the decision before modeling it. I have not yet spoken to a beverage distributor, so the planner, dispatcher and store manager in this series are my assumptions. If you do one of these jobs, tell me what I got wrong.
+Talk to the people who make the decision before modeling it. I have not yet spoken to a beverage distributor, so the planner, dispatcher and store manager in this series are assumptions, and I label them that way. If you do one of these jobs, tell me where the assumptions break.
