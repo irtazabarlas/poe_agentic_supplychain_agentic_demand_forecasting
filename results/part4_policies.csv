@@ -1,0 +1,6 @@
+,total_cost,lost_sales_cost,carrying_cost,fill_rate_pct,stockout_days_pct,avg_leftover_cases
+Today's rule,287143.5,148134.0,139009.5,96.39,14.63,12.99
+"Today's rule, buffer re-tuned",265216.5,71928.0,193288.5,98.25,7.92,18.06
+"A: average, raw sales",196443.0,53070.0,143373.0,98.71,8.1,13.4
+"B: average, corrected",194754.0,48054.0,146700.0,98.83,7.7,13.71
+C: cost-based range,192136.0,46830.0,145306.0,98.86,6.71,13.58

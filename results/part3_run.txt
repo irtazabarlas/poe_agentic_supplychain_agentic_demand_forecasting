@@ -1,0 +1,45 @@
+train rows 51,700, test rows 21,400, sold out in training 17.7%, in test 17.3%
+  method           days  bias_vs_true_pct  error_vs_true_pct  error_vs_sales_pct
+   sales       all days              -4.0                5.3                19.4
+   sales heat-wave days              -4.3                5.1                17.1
+   sales     other days              -3.9                5.3                19.6
+   sales       weekends              -6.6                7.0                17.2
+   sales       weekdays              -2.7                4.4                20.5
+censored       all days              -2.0                4.1                19.5
+censored heat-wave days              -2.2                4.0                18.2
+censored     other days              -2.0                4.1                19.6
+censored       weekends              -3.4                4.6                17.4
+censored       weekdays              -1.4                3.8                20.5
+lasttime       all days               0.2                3.5                19.8
+lasttime heat-wave days               0.8                3.7                20.0
+lasttime     other days               0.1                3.5                19.8
+lasttime       weekends               0.3                3.5                18.1
+lasttime       weekdays               0.2                3.5                20.6
+  oracle       all days              -0.1                3.5                19.8
+  oracle heat-wave days               0.4                3.6                19.7
+  oracle     other days              -0.2                3.5                19.8
+  oracle       weekends              -0.1                3.5                18.0
+  oracle       weekdays              -0.1                3.5                20.6
+
+Five fresh datasets (all days): min to max
+         bias_vs_true_pct      error_vs_true_pct     error_vs_sales_pct     
+                      min  max               min max                min  max
+method                                                                      
+sales                -4.6 -4.1               5.0 5.6               18.7 19.7
+censored             -2.7 -1.9               3.5 4.3               18.7 19.8
+lasttime             -0.3  0.4               3.0 3.6               18.9 20.2
+oracle               -0.6  0.1               3.0 3.5               18.9 20.1
+
+Fitted effects (water, sports_drink) vs planted
+       index   method  weekend_pct  per_degree_c_pct  promo_pct
+       water    sales         16.6               4.4       24.5
+       water censored         18.4               4.4       25.6
+       water lasttime         20.5               4.5       27.0
+       water   oracle         20.3               4.5       26.6
+sports_drink    sales         22.5               3.5       30.4
+sports_drink censored         26.5               3.5       32.8
+sports_drink lasttime         29.1               3.5       34.1
+sports_drink   oracle         29.0               3.5       34.0
+              per_degree_c_pct  promo_pct
+water                      4.6       25.0
+sports_drink               3.6       35.0

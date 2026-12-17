@@ -1,0 +1,16 @@
+short,carry,critical_ratio,policy,total_cost,fill_rate_pct,avg_leftover_cases
+6.0,0.5,0.92,Today's rule,287143.5,96.39,12.99
+6.0,0.5,0.92,"Today's rule, buffer re-tuned",265216.5,98.25,18.06
+6.0,0.5,0.92,"A: average, raw sales",196443.0,98.71,13.4
+6.0,0.5,0.92,"B: average, corrected",194754.0,98.83,13.71
+6.0,0.5,0.92,C: cost-based range,192136.0,98.86,13.58
+3.0,1.0,0.75,Today's rule,352086.0,96.39,12.99
+3.0,1.0,0.75,"Today's rule, buffer re-tuned",325769.0,92.66,8.18
+3.0,1.0,0.75,"A: average, raw sales",247856.0,95.11,6.88
+3.0,1.0,0.75,"B: average, corrected",246836.0,95.15,6.88
+3.0,1.0,0.75,C: cost-based range,246427.0,95.36,7.06
+12.0,0.25,0.98,Today's rule,365772.75,96.39,12.99
+12.0,0.25,0.98,"Today's rule, buffer re-tuned",185269.75,99.56,27.89
+12.0,0.25,0.98,"A: average, raw sales",134757.25,99.71,20.76
+12.0,0.25,0.98,"B: average, corrected",133883.0,99.66,19.85
+12.0,0.25,0.98,C: cost-based range,129570.0,99.74,20.19

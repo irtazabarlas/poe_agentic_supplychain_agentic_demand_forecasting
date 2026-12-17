@@ -1,0 +1,39 @@
+gate audit over 214 nights x 100 store-products
+
+cost-based range (service level 0.923)
+  accepted 214 nights, sent back 0
+  mean predicted fill 98.8%; mean realized fill 98.9%
+  accepted nights: realized fill 98.9%, cost $192,136 vs today's rule $287,144 on the same nights
+  correlation of predicted and realized fill across nights: 0.17
+  nights where realized fill was under 95%: 0 (0 of them accepted)
+
+range at service level 0.80
+  accepted 0 nights, sent back 214
+  mean predicted fill 96.3%; mean realized fill 96.5%
+  sent-back nights: realized fill 96.5%, cost $233,631 vs today's rule $287,144 on the same nights
+  reasons given (a night can have several): fill rate below 95%: 0; fill rate under a +25% surprise below 90%: 214; expected cost above today's rule: 51
+  correlation of predicted and realized fill across nights: 0.21
+  nights where realized fill was under 95%: 33 (0 of them accepted)
+
+average forecast, no buffer
+  accepted 0 nights, sent back 214
+  mean predicted fill 89.6%; mean realized fill 89.9%
+  sent-back nights: realized fill 89.9%, cost $450,400 vs today's rule $287,144 on the same nights
+  reasons given (a night can have several): fill rate below 95%: 214; fill rate under a +25% surprise below 90%: 214; expected cost above today's rule: 203
+  correlation of predicted and realized fill across nights: 0.25
+  nights where realized fill was under 95%: 212 (0 of them accepted)
+
+truth (new plan vs today's rule, all 20 stores, all test days): 33.1% lower cost
+holdout, 10 stores vs 10: median estimate 33.1%, middle 95% of estimates 28.4% to 37.4%; 100.0% of draws show a saving
+holdout, 4 stores vs 4: median estimate 33.1%, middle 95% of estimates 25.0% to 40.1%; 100.0% of draws show a saving
+
+before/after, 4 weeks either side of a switch date (estimate vs the twin's true effect in the same weeks):
+    switch before_after_estimate true_effect_in_those_weeks
+2025-07-15                 34.1%                      40.1%
+2025-08-01                 36.1%                      42.2%
+2025-08-15                 40.4%                      31.0%
+2025-09-01                 29.3%                      26.2%
+2025-09-15                 30.8%                      30.8%
+2025-10-01                 25.5%                      28.1%
+2025-10-15                 24.9%                      28.9%
+2025-11-01                 25.3%                      25.7%

@@ -1,0 +1,5 @@
+
+plan check for 2025-07-05 (heat-wave Saturday)
+  order the average forecast, no buffer: {"expected_cost": 3625.57, "fill_rate": 0.904, "stress_fill_rate": 0.777, "baseline_cost": 4968.755, "verdict": "send back", "reasons": ["fill rate 90.4% is below 95%", "fill rate in a +25% demand surprise is 77.7%, below 90%"]}
+  A: average, raw sales: {"expected_cost": 1512.45, "fill_rate": 0.987, "stress_fill_rate": 0.931, "baseline_cost": 4968.755, "verdict": "accept", "reasons": []}
+  C: cost-based range: {"expected_cost": 1496.099, "fill_rate": 0.989, "stress_fill_rate": 0.938, "baseline_cost": 4968.755, "verdict": "accept", "reasons": []}

@@ -1,0 +1,21 @@
+policy,days,cost_per_store_product_day,lost_pct_of_demand
+Today's rule,weekend,19.255,6.616
+Today's rule,weekday,11.091,2.055
+Today's rule,heat wave,29.968,8.617
+Today's rule,other,12.17,3.019
+"Today's rule, buffer re-tuned",weekend,14.117,3.404
+"Today's rule, buffer re-tuned",weekday,11.706,0.899
+"Today's rule, buffer re-tuned",heat wave,21.979,4.842
+"Today's rule, buffer re-tuned",other,11.671,1.388
+"A: average, raw sales",weekend,10.666,1.505
+"A: average, raw sales",weekday,8.587,1.182
+"A: average, raw sales",heat wave,12.381,0.875
+"A: average, raw sales",other,8.938,1.341
+"B: average, corrected",weekend,10.528,1.07
+"B: average, corrected",weekday,8.531,1.222
+"B: average, corrected",heat wave,12.407,0.698
+"B: average, corrected",other,8.851,1.225
+C: cost-based range,weekend,10.399,1.128
+C: cost-based range,weekday,8.412,1.146
+C: cost-based range,heat wave,12.075,0.801
+C: cost-based range,other,8.745,1.18

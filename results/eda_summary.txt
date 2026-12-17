@@ -1,0 +1,46 @@
+rows 73,100; columns in observed 11; 2024-01-01 to 2025-12-31; 20 stores; 5 products
+sold-out rows 12,858 (17.6%); missing sellout_hour 60,242 (equals not-sold-out rows: True)
+
+cases sold per store-day, by product
+              mean   50%    max
+product                        
+cola          51.2  48.0  187.0
+iced_tea      17.3  16.0   69.0
+juice         14.1  14.0   44.0
+sports_drink  19.4  17.0   91.0
+water         39.0  33.0  194.0
+
+store average cases per product-day: smallest 12.4, largest 48.1
+
+actual temperature: 0.7 to 41.0 C, mean 18.0; forecast error sd 1.53 C
+heat-wave days 29 of 731
+promotion share of store-product-days: all 16.5%, summer 35.7%, other months 10.0%
+
+sold-out share by weekday: {'Mon': '13.7%', 'Tue': '13.4%', 'Wed': '12.7%', 'Thu': '12.5%', 'Fri': '12.0%', 'Sat': '29.0%', 'Sun': '30.0%'}
+last-sale time on sold-out days: median 19.5h, 10th pct 17.4h, share at or after 18:00 82%
+
+average cases sold by forecast-temperature band
+product   cola  iced_tea  juice  sports_drink  water
+band                                                
+under 10  43.7      12.6   13.3          12.5   21.7
+10 to 15  47.3      14.4   13.3          14.7   26.9
+15 to 20  49.5      16.2   14.0          17.8   34.6
+20 to 25  53.5      19.0   14.4          22.2   45.0
+25 to 30  58.0      22.1   15.2          25.9   56.7
+30 to 35  62.8      25.3   15.7          30.4   68.9
+over 35   68.9      26.1   16.0          37.1   79.5
+
+water sold: 21.7 under 10C -> 79.5 over 35C (3.7x); juice 13.3 -> 16.0 (1.2x)
+
+water wanted vs sold (simulation only)
+          demand  sales  gap_pct
+band                            
+under 10    22.2   21.7      2.0
+10 to 15    27.8   26.9      3.2
+15 to 20    35.6   34.6      2.7
+20 to 25    46.0   45.0      2.3
+25 to 30    58.2   56.7      2.6
+30 to 35    72.1   68.9      4.4
+over 35     89.6   79.5     11.2
+
+days per band: {'under 10': 169, '10 to 15': 135, '15 to 20': 105, '20 to 25': 141, '25 to 30': 119, '30 to 35': 43, 'over 35': 19}

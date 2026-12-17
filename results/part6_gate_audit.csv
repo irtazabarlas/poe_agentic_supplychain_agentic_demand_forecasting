@@ -1,0 +1,643 @@
+plan,day,verdict,reasons,predicted_fill,predicted_stress_fill,realized_fill,heat_wave,realized_cost,todays_rule_cost
+cost-based range (service level 0.923),0,accept,,0.9883,0.9376,0.9878,False,1126.5,2277.5
+cost-based range (service level 0.923),1,accept,,0.9881,0.9379,0.9901,False,859.5,1115.5
+cost-based range (service level 0.923),2,accept,,0.988,0.9375,0.9861,False,926.5,1525.5
+cost-based range (service level 0.923),3,accept,,0.9881,0.9371,0.9897,False,1061.0,2232.5
+cost-based range (service level 0.923),4,accept,,0.9881,0.9374,0.9944,False,847.5,1067.5
+cost-based range (service level 0.923),5,accept,,0.9881,0.9376,0.9919,False,1092.0,1140.0
+cost-based range (service level 0.923),6,accept,,0.9882,0.9374,0.9813,False,1302.0,3013.0
+cost-based range (service level 0.923),7,accept,,0.989,0.9383,0.9906,True,1485.5,4607.5
+cost-based range (service level 0.923),8,accept,,0.9884,0.9379,0.9946,True,935.5,1731.0
+cost-based range (service level 0.923),9,accept,,0.9884,0.9376,0.9885,True,1172.5,1299.0
+cost-based range (service level 0.923),10,accept,,0.9883,0.9377,0.9859,True,1139.0,1855.5
+cost-based range (service level 0.923),11,accept,,0.988,0.9378,0.9906,False,956.0,1193.0
+cost-based range (service level 0.923),12,accept,,0.9879,0.9375,0.9815,False,1095.5,1386.5
+cost-based range (service level 0.923),13,accept,,0.9885,0.9379,0.9895,False,1096.0,1278.0
+cost-based range (service level 0.923),14,accept,,0.9887,0.9382,0.983,False,1339.5,1542.0
+cost-based range (service level 0.923),15,accept,,0.9886,0.9387,0.9913,False,917.0,1251.5
+cost-based range (service level 0.923),16,accept,,0.9878,0.9367,0.9882,False,953.0,1219.5
+cost-based range (service level 0.923),17,accept,,0.9883,0.9379,0.9886,False,1071.0,1085.5
+cost-based range (service level 0.923),18,accept,,0.9882,0.9377,0.9938,False,943.5,1196.5
+cost-based range (service level 0.923),19,accept,,0.9882,0.938,0.9941,False,792.0,1034.5
+cost-based range (service level 0.923),20,accept,,0.9884,0.9378,0.9945,False,1086.5,1216.5
+cost-based range (service level 0.923),21,accept,,0.9884,0.9375,0.9771,False,1474.0,2769.0
+cost-based range (service level 0.923),22,accept,,0.9875,0.9365,0.9894,False,884.0,1194.0
+cost-based range (service level 0.923),23,accept,,0.9878,0.9374,0.9797,False,992.0,1060.5
+cost-based range (service level 0.923),24,accept,,0.9878,0.9369,0.9977,False,788.0,1035.0
+cost-based range (service level 0.923),25,accept,,0.9875,0.9371,0.9959,False,798.0,1107.5
+cost-based range (service level 0.923),26,accept,,0.9876,0.9366,0.9874,False,865.0,989.0
+cost-based range (service level 0.923),27,accept,,0.9884,0.9377,1.0,False,971.0,1348.0
+cost-based range (service level 0.923),28,accept,,0.9884,0.9384,0.9841,False,1065.5,1763.5
+cost-based range (service level 0.923),29,accept,,0.988,0.9376,0.978,False,993.0,1591.0
+cost-based range (service level 0.923),30,accept,,0.9884,0.9378,0.9974,True,1053.0,2699.5
+cost-based range (service level 0.923),31,accept,,0.9882,0.937,0.9937,True,980.5,1512.0
+cost-based range (service level 0.923),32,accept,,0.9884,0.9381,0.9961,True,992.0,1782.5
+cost-based range (service level 0.923),33,accept,,0.9886,0.938,0.9831,True,1253.0,1747.0
+cost-based range (service level 0.923),34,accept,,0.9891,0.938,0.9873,True,1453.0,5775.5
+cost-based range (service level 0.923),35,accept,,0.9893,0.9384,0.999,True,1529.5,3899.5
+cost-based range (service level 0.923),36,accept,,0.989,0.9382,0.9961,True,1156.0,1822.0
+cost-based range (service level 0.923),37,accept,,0.9886,0.9378,0.9917,False,1116.0,1413.5
+cost-based range (service level 0.923),38,accept,,0.9884,0.9381,0.9929,False,971.5,1303.5
+cost-based range (service level 0.923),39,accept,,0.9885,0.9378,0.9843,False,1128.0,1355.0
+cost-based range (service level 0.923),40,accept,,0.988,0.9375,0.9854,False,950.5,1406.0
+cost-based range (service level 0.923),41,accept,,0.9886,0.9381,0.9878,False,1252.5,1385.0
+cost-based range (service level 0.923),42,accept,,0.9884,0.9377,0.9897,False,1208.0,1253.0
+cost-based range (service level 0.923),43,accept,,0.9878,0.9371,0.9798,False,976.5,1679.5
+cost-based range (service level 0.923),44,accept,,0.9879,0.9374,0.9882,False,913.5,1501.5
+cost-based range (service level 0.923),45,accept,,0.9879,0.9374,0.9806,False,1072.5,1379.0
+cost-based range (service level 0.923),46,accept,,0.9882,0.9374,0.9946,False,844.5,1258.0
+cost-based range (service level 0.923),47,accept,,0.988,0.9374,0.9883,False,914.0,1292.0
+cost-based range (service level 0.923),48,accept,,0.9888,0.9383,0.9765,False,1451.0,2609.0
+cost-based range (service level 0.923),49,accept,,0.9888,0.9379,0.9931,False,1362.5,2363.5
+cost-based range (service level 0.923),50,accept,,0.9888,0.9393,0.9897,False,1207.5,1854.0
+cost-based range (service level 0.923),51,accept,,0.9878,0.937,0.9762,False,1234.0,1976.0
+cost-based range (service level 0.923),52,accept,,0.9878,0.9369,0.9699,False,1234.0,1442.0
+cost-based range (service level 0.923),53,accept,,0.9881,0.9376,0.9872,False,998.0,1260.5
+cost-based range (service level 0.923),54,accept,,0.9881,0.9377,0.9994,False,857.5,1170.5
+cost-based range (service level 0.923),55,accept,,0.9884,0.9378,0.9653,False,1580.5,1868.0
+cost-based range (service level 0.923),56,accept,,0.9885,0.938,0.987,False,1281.0,1563.5
+cost-based range (service level 0.923),57,accept,,0.9878,0.9372,0.9857,False,950.0,1238.0
+cost-based range (service level 0.923),58,accept,,0.9882,0.9377,0.9964,False,974.5,1172.5
+cost-based range (service level 0.923),59,accept,,0.988,0.9373,0.9943,False,853.5,1045.5
+cost-based range (service level 0.923),60,accept,,0.9883,0.9378,0.9886,False,1073.5,1303.0
+cost-based range (service level 0.923),61,accept,,0.9887,0.9384,0.9955,False,1049.5,984.5
+cost-based range (service level 0.923),62,accept,,0.9893,0.9385,0.9975,True,1515.0,6504.5
+cost-based range (service level 0.923),63,accept,,0.9888,0.938,0.9904,True,1389.5,6883.5
+cost-based range (service level 0.923),64,accept,,0.9881,0.9377,0.9906,True,1063.5,1432.5
+cost-based range (service level 0.923),65,accept,,0.9881,0.9377,0.9859,True,994.5,1400.5
+cost-based range (service level 0.923),66,accept,,0.988,0.9372,0.9824,False,1107.0,1607.0
+cost-based range (service level 0.923),67,accept,,0.9877,0.9373,0.9759,False,1026.0,1284.5
+cost-based range (service level 0.923),68,accept,,0.9879,0.9374,0.9922,False,822.0,1194.0
+cost-based range (service level 0.923),69,accept,,0.9887,0.9379,0.9881,False,1268.5,1660.5
+cost-based range (service level 0.923),70,accept,,0.9884,0.9378,0.9721,False,1426.0,1623.0
+cost-based range (service level 0.923),71,accept,,0.9882,0.9378,0.9936,False,883.5,1477.5
+cost-based range (service level 0.923),72,accept,,0.9882,0.9375,0.9948,False,1054.0,1369.5
+cost-based range (service level 0.923),73,accept,,0.9884,0.9374,0.9922,False,1026.5,1823.5
+cost-based range (service level 0.923),74,accept,,0.9882,0.938,0.9827,False,1025.5,1193.0
+cost-based range (service level 0.923),75,accept,,0.9883,0.9376,0.9856,False,1093.0,1368.5
+cost-based range (service level 0.923),76,accept,,0.9889,0.9379,0.9959,False,1249.0,3119.5
+cost-based range (service level 0.923),77,accept,,0.9883,0.9371,0.9819,False,1297.0,1643.0
+cost-based range (service level 0.923),78,accept,,0.9878,0.9375,0.9857,False,867.5,1236.0
+cost-based range (service level 0.923),79,accept,,0.9877,0.9364,0.9905,False,968.0,1368.5
+cost-based range (service level 0.923),80,accept,,0.988,0.9372,0.9815,False,1041.5,1465.5
+cost-based range (service level 0.923),81,accept,,0.9882,0.9379,0.9924,False,921.0,1060.5
+cost-based range (service level 0.923),82,accept,,0.9883,0.9373,0.9975,False,941.5,1157.0
+cost-based range (service level 0.923),83,accept,,0.9884,0.9381,0.9923,False,979.5,1528.5
+cost-based range (service level 0.923),84,accept,,0.9886,0.9378,0.9988,False,984.0,1248.5
+cost-based range (service level 0.923),85,accept,,0.9881,0.9378,0.9979,False,1009.5,1491.5
+cost-based range (service level 0.923),86,accept,,0.9882,0.9376,0.9886,False,955.0,1807.5
+cost-based range (service level 0.923),87,accept,,0.988,0.9376,0.9834,False,988.5,1597.5
+cost-based range (service level 0.923),88,accept,,0.9881,0.9376,0.9801,False,1091.0,1431.5
+cost-based range (service level 0.923),89,accept,,0.9885,0.9382,0.9862,False,964.0,1387.5
+cost-based range (service level 0.923),90,accept,,0.9889,0.9383,0.9918,False,1001.0,2450.0
+cost-based range (service level 0.923),91,accept,,0.9884,0.9376,0.9917,False,1036.0,1695.5
+cost-based range (service level 0.923),92,accept,,0.9877,0.9371,0.9951,False,837.5,1216.0
+cost-based range (service level 0.923),93,accept,,0.9876,0.9372,0.988,False,861.0,1049.5
+cost-based range (service level 0.923),94,accept,,0.9872,0.9368,0.985,False,848.0,1249.0
+cost-based range (service level 0.923),95,accept,,0.9873,0.9365,0.9956,False,738.0,1094.0
+cost-based range (service level 0.923),96,accept,,0.9875,0.9371,0.982,False,902.5,1067.5
+cost-based range (service level 0.923),97,accept,,0.988,0.9371,0.9855,False,1046.5,1431.5
+cost-based range (service level 0.923),98,accept,,0.9883,0.9377,0.9956,False,878.0,988.0
+cost-based range (service level 0.923),99,accept,,0.9873,0.9371,0.9793,False,833.5,1271.0
+cost-based range (service level 0.923),100,accept,,0.9876,0.9369,0.9776,False,1045.0,1116.5
+cost-based range (service level 0.923),101,accept,,0.9876,0.9372,0.9828,False,1056.0,1121.5
+cost-based range (service level 0.923),102,accept,,0.9876,0.9376,0.9819,False,926.5,990.5
+cost-based range (service level 0.923),103,accept,,0.9878,0.9374,0.9835,False,911.5,898.0
+cost-based range (service level 0.923),104,accept,,0.9882,0.9378,0.987,False,945.0,1643.5
+cost-based range (service level 0.923),105,accept,,0.9878,0.9368,0.9791,False,1158.5,1705.0
+cost-based range (service level 0.923),106,accept,,0.9878,0.9369,0.9916,False,823.0,861.0
+cost-based range (service level 0.923),107,accept,,0.9878,0.9379,0.9915,False,758.5,1002.0
+cost-based range (service level 0.923),108,accept,,0.9879,0.9375,0.9853,False,902.5,932.5
+cost-based range (service level 0.923),109,accept,,0.9874,0.9367,0.9932,False,608.5,880.0
+cost-based range (service level 0.923),110,accept,,0.9876,0.937,0.9905,False,862.5,1116.0
+cost-based range (service level 0.923),111,accept,,0.9882,0.9377,0.9857,False,1073.5,1981.5
+cost-based range (service level 0.923),112,accept,,0.988,0.937,0.985,False,1039.0,1576.5
+cost-based range (service level 0.923),113,accept,,0.9875,0.9373,0.9761,False,910.5,1412.5
+cost-based range (service level 0.923),114,accept,,0.9876,0.9368,0.9983,False,794.0,973.5
+cost-based range (service level 0.923),115,accept,,0.9883,0.9382,0.9933,False,947.0,1278.0
+cost-based range (service level 0.923),116,accept,,0.9879,0.9373,0.9926,False,904.0,1285.5
+cost-based range (service level 0.923),117,accept,,0.9873,0.9369,0.9808,False,817.5,968.0
+cost-based range (service level 0.923),118,accept,,0.9883,0.9379,0.9923,False,930.0,1302.5
+cost-based range (service level 0.923),119,accept,,0.9881,0.9373,0.9935,False,845.5,1728.0
+cost-based range (service level 0.923),120,accept,,0.9875,0.9373,0.9924,False,626.0,899.0
+cost-based range (service level 0.923),121,accept,,0.9875,0.9372,0.9859,False,792.0,1029.0
+cost-based range (service level 0.923),122,accept,,0.9877,0.9368,0.9894,False,828.0,966.5
+cost-based range (service level 0.923),123,accept,,0.9877,0.9371,0.9985,False,739.0,808.5
+cost-based range (service level 0.923),124,accept,,0.9874,0.9373,0.9884,False,794.5,895.5
+cost-based range (service level 0.923),125,accept,,0.9881,0.9376,0.9918,False,919.5,1762.0
+cost-based range (service level 0.923),126,accept,,0.9885,0.938,0.9964,False,990.5,2585.0
+cost-based range (service level 0.923),127,accept,,0.9873,0.9367,0.9979,False,721.5,927.5
+cost-based range (service level 0.923),128,accept,,0.9868,0.9362,0.9775,False,819.0,1023.5
+cost-based range (service level 0.923),129,accept,,0.9875,0.9373,0.9938,False,674.5,901.5
+cost-based range (service level 0.923),130,accept,,0.9873,0.9373,0.9874,False,787.5,1001.0
+cost-based range (service level 0.923),131,accept,,0.9869,0.9365,0.9846,False,694.5,1030.5
+cost-based range (service level 0.923),132,accept,,0.9876,0.9367,0.9873,False,897.5,1169.5
+cost-based range (service level 0.923),133,accept,,0.988,0.9376,0.995,False,822.5,1425.5
+cost-based range (service level 0.923),134,accept,,0.9872,0.9369,0.992,False,659.0,769.5
+cost-based range (service level 0.923),135,accept,,0.9873,0.9368,0.981,False,892.5,978.5
+cost-based range (service level 0.923),136,accept,,0.9873,0.9372,0.994,False,666.0,808.5
+cost-based range (service level 0.923),137,accept,,0.9873,0.9371,0.9901,False,684.0,911.5
+cost-based range (service level 0.923),138,accept,,0.9871,0.9364,0.9957,False,698.0,778.0
+cost-based range (service level 0.923),139,accept,,0.988,0.9377,0.9817,False,992.5,1547.5
+cost-based range (service level 0.923),140,accept,,0.9875,0.9363,0.9851,False,952.0,1205.0
+cost-based range (service level 0.923),141,accept,,0.9873,0.9371,0.9772,False,796.5,868.0
+cost-based range (service level 0.923),142,accept,,0.9877,0.9372,0.9993,False,707.0,665.5
+cost-based range (service level 0.923),143,accept,,0.9874,0.9366,0.9969,False,685.5,825.0
+cost-based range (service level 0.923),144,accept,,0.9873,0.9375,0.9854,False,768.0,941.5
+cost-based range (service level 0.923),145,accept,,0.9872,0.9369,0.9789,False,872.5,904.0
+cost-based range (service level 0.923),146,accept,,0.9875,0.9368,0.982,False,887.0,1297.0
+cost-based range (service level 0.923),147,accept,,0.9878,0.9371,0.9843,False,980.0,2060.5
+cost-based range (service level 0.923),148,accept,,0.987,0.9364,0.9882,False,775.0,1132.0
+cost-based range (service level 0.923),149,accept,,0.9869,0.9364,0.9954,False,645.5,880.0
+cost-based range (service level 0.923),150,accept,,0.9868,0.9366,0.9945,False,584.0,1025.0
+cost-based range (service level 0.923),151,accept,,0.9868,0.9365,0.9687,False,995.0,1042.5
+cost-based range (service level 0.923),152,accept,,0.9867,0.936,0.9864,False,771.5,958.5
+cost-based range (service level 0.923),153,accept,,0.9875,0.9368,0.9933,False,768.0,1242.0
+cost-based range (service level 0.923),154,accept,,0.9882,0.9377,0.9957,False,880.0,1106.0
+cost-based range (service level 0.923),155,accept,,0.9869,0.9369,0.9969,False,564.0,923.5
+cost-based range (service level 0.923),156,accept,,0.9868,0.9361,0.9777,False,815.5,1060.0
+cost-based range (service level 0.923),157,accept,,0.9864,0.9356,0.9879,False,659.5,838.5
+cost-based range (service level 0.923),158,accept,,0.9869,0.9358,0.9991,False,733.5,723.5
+cost-based range (service level 0.923),159,accept,,0.9866,0.9357,0.9876,False,675.0,820.5
+cost-based range (service level 0.923),160,accept,,0.9878,0.9372,0.9962,False,895.0,2177.0
+cost-based range (service level 0.923),161,accept,,0.9879,0.9373,0.9975,False,803.0,1983.5
+cost-based range (service level 0.923),162,accept,,0.9872,0.937,0.9926,False,640.5,777.5
+cost-based range (service level 0.923),163,accept,,0.9873,0.9371,0.9991,False,707.0,878.0
+cost-based range (service level 0.923),164,accept,,0.9869,0.9365,0.9955,False,674.0,688.0
+cost-based range (service level 0.923),165,accept,,0.9872,0.9372,0.9936,False,683.0,670.5
+cost-based range (service level 0.923),166,accept,,0.9872,0.9368,0.9947,False,685.5,661.0
+cost-based range (service level 0.923),167,accept,,0.9875,0.9367,0.9728,False,1155.0,1713.5
+cost-based range (service level 0.923),168,accept,,0.9874,0.9368,0.9916,False,711.0,1096.5
+cost-based range (service level 0.923),169,accept,,0.9864,0.9359,0.9878,False,685.0,780.0
+cost-based range (service level 0.923),170,accept,,0.9867,0.9362,0.9914,False,743.0,925.0
+cost-based range (service level 0.923),171,accept,,0.9869,0.9363,0.9944,False,615.0,723.0
+cost-based range (service level 0.923),172,accept,,0.9869,0.9366,0.9797,False,803.5,865.5
+cost-based range (service level 0.923),173,accept,,0.9867,0.9364,0.9842,False,753.5,802.0
+cost-based range (service level 0.923),174,accept,,0.9874,0.9372,0.9988,False,716.5,883.0
+cost-based range (service level 0.923),175,accept,,0.9873,0.9369,0.9928,False,743.0,1179.0
+cost-based range (service level 0.923),176,accept,,0.9867,0.9363,0.9925,False,665.5,830.0
+cost-based range (service level 0.923),177,accept,,0.9862,0.9357,0.987,False,595.0,752.0
+cost-based range (service level 0.923),178,accept,,0.9862,0.9359,0.9718,False,758.5,916.5
+cost-based range (service level 0.923),179,accept,,0.9865,0.9363,0.9894,False,600.0,726.0
+cost-based range (service level 0.923),180,accept,,0.9853,0.9344,0.9773,False,614.0,652.0
+cost-based range (service level 0.923),181,accept,,0.9869,0.9368,0.9914,False,700.0,720.5
+cost-based range (service level 0.923),182,accept,,0.9872,0.9368,0.9812,False,843.5,1073.5
+cost-based range (service level 0.923),183,accept,,0.986,0.9352,0.9766,False,687.5,747.0
+cost-based range (service level 0.923),184,accept,,0.986,0.9353,0.9838,False,609.5,705.5
+cost-based range (service level 0.923),185,accept,,0.986,0.9351,0.9907,False,566.0,658.0
+cost-based range (service level 0.923),186,accept,,0.9864,0.9359,0.9916,False,623.0,664.0
+cost-based range (service level 0.923),187,accept,,0.9862,0.9354,0.9919,False,575.5,705.5
+cost-based range (service level 0.923),188,accept,,0.9874,0.9371,0.9882,False,837.0,1675.0
+cost-based range (service level 0.923),189,accept,,0.9873,0.9369,0.9924,False,590.0,1259.0
+cost-based range (service level 0.923),190,accept,,0.9865,0.9365,0.9685,False,891.5,1121.5
+cost-based range (service level 0.923),191,accept,,0.9863,0.9356,0.9747,False,760.0,908.0
+cost-based range (service level 0.923),192,accept,,0.9868,0.9369,0.9926,False,601.0,640.5
+cost-based range (service level 0.923),193,accept,,0.9868,0.936,0.9961,False,626.5,768.0
+cost-based range (service level 0.923),194,accept,,0.9864,0.9357,0.9865,False,723.0,819.0
+cost-based range (service level 0.923),195,accept,,0.9871,0.9361,0.9876,False,707.0,1528.5
+cost-based range (service level 0.923),196,accept,,0.987,0.9363,0.9967,False,588.5,790.0
+cost-based range (service level 0.923),197,accept,,0.986,0.9352,0.99,False,547.5,644.0
+cost-based range (service level 0.923),198,accept,,0.9861,0.9354,0.9934,False,554.0,623.0
+cost-based range (service level 0.923),199,accept,,0.9861,0.9354,0.9804,False,656.5,747.0
+cost-based range (service level 0.923),200,accept,,0.9859,0.9354,0.988,False,553.5,702.5
+cost-based range (service level 0.923),201,accept,,0.9865,0.9366,0.9959,False,535.0,539.0
+cost-based range (service level 0.923),202,accept,,0.987,0.9362,0.994,False,646.0,819.0
+cost-based range (service level 0.923),203,accept,,0.9871,0.9364,0.9931,False,745.5,962.0
+cost-based range (service level 0.923),204,accept,,0.9868,0.9369,0.9938,False,503.0,843.0
+cost-based range (service level 0.923),205,accept,,0.9866,0.9363,0.9876,False,731.0,813.0
+cost-based range (service level 0.923),206,accept,,0.986,0.9353,0.9879,False,590.5,880.0
+cost-based range (service level 0.923),207,accept,,0.9864,0.9361,0.9898,False,557.0,663.5
+cost-based range (service level 0.923),208,accept,,0.9859,0.9353,0.9838,False,565.5,817.0
+cost-based range (service level 0.923),209,accept,,0.9871,0.9363,0.9838,False,804.0,1381.0
+cost-based range (service level 0.923),210,accept,,0.9873,0.9365,0.9895,False,732.0,1570.0
+cost-based range (service level 0.923),211,accept,,0.987,0.9368,0.992,False,653.5,1192.5
+cost-based range (service level 0.923),212,accept,,0.9867,0.9362,0.9898,False,632.0,854.5
+cost-based range (service level 0.923),213,accept,,0.9862,0.9353,0.9809,False,648.5,804.0
+range at service level 0.80,0,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9649,0.8781,0.9678,False,1294.0,2277.5
+range at service level 0.80,1,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9639,0.8777,0.9647,False,1101.0,1115.5
+range at service level 0.80,2,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9638,0.8768,0.9553,False,1341.0,1525.5
+range at service level 0.80,3,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9645,0.8774,0.9684,False,1247.0,2232.5
+range at service level 0.80,4,send back,"fill rate in a +25% demand surprise is 87.7%, below 90% | expected cost $1,194 is above the current rule's $1,185",0.9638,0.8767,0.973,False,1002.0,1067.5
+range at service level 0.80,5,send back,"fill rate in a +25% demand surprise is 87.7%, below 90% | expected cost $1,217 is above the current rule's $1,168",0.9638,0.8768,0.9832,False,940.5,1140.0
+range at service level 0.80,6,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.965,0.8784,0.9483,False,1918.0,3013.0
+range at service level 0.80,7,send back,"fill rate in a +25% demand surprise is 88.0%, below 90%",0.9667,0.8799,0.9753,True,1542.0,4607.5
+range at service level 0.80,8,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9649,0.8782,0.9692,True,1278.5,1731.0
+range at service level 0.80,9,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.965,0.8782,0.9701,True,1287.5,1299.0
+range at service level 0.80,10,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9648,0.8777,0.96,True,1511.5,1855.5
+range at service level 0.80,11,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9639,0.8775,0.9717,False,1050.0,1193.0
+range at service level 0.80,12,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9635,0.8767,0.9596,False,1270.5,1386.5
+range at service level 0.80,13,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9655,0.8784,0.965,False,1441.5,1278.0
+range at service level 0.80,14,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9656,0.8789,0.9628,False,1536.0,1542.0
+range at service level 0.80,15,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9643,0.8775,0.9646,False,1201.5,1251.5
+range at service level 0.80,16,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9636,0.8766,0.9605,False,1270.5,1219.5
+range at service level 0.80,17,send back,"fill rate in a +25% demand surprise is 87.8%, below 90% | expected cost $1,282 is above the current rule's $1,235",0.9647,0.8779,0.9651,False,1293.0,1085.5
+range at service level 0.80,18,send back,"fill rate in a +25% demand surprise is 87.7%, below 90% | expected cost $1,191 is above the current rule's $1,154",0.9641,0.8774,0.9735,False,1053.0,1196.5
+range at service level 0.80,19,send back,"fill rate in a +25% demand surprise is 87.8%, below 90% | expected cost $1,181 is above the current rule's $1,135",0.9645,0.8783,0.965,False,1145.0,1034.5
+range at service level 0.80,20,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.965,0.8784,0.9812,False,1061.5,1216.5
+range at service level 0.80,21,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9653,0.8783,0.9428,False,2136.0,2769.0
+range at service level 0.80,22,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9625,0.8751,0.9626,False,1127.0,1194.0
+range at service level 0.80,23,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9626,0.8755,0.9513,False,1290.0,1060.5
+range at service level 0.80,24,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9631,0.876,0.9812,False,813.0,1035.0
+range at service level 0.80,25,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.963,0.8763,0.9783,False,844.0,1107.5
+range at service level 0.80,26,send back,"fill rate in a +25% demand surprise is 87.6%, below 90% | expected cost $1,147 is above the current rule's $1,109",0.9628,0.8755,0.954,False,1302.0,989.0
+range at service level 0.80,27,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9649,0.8777,0.9887,False,885.0,1348.0
+range at service level 0.80,28,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9648,0.8781,0.9444,False,1783.5,1763.5
+range at service level 0.80,29,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9631,0.8761,0.9315,False,1784.0,1591.0
+range at service level 0.80,30,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9654,0.8786,0.9774,True,1209.5,2699.5
+range at service level 0.80,31,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9644,0.8772,0.9744,True,1129.5,1512.0
+range at service level 0.80,32,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9654,0.879,0.9825,True,988.0,1782.5
+range at service level 0.80,33,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9654,0.8784,0.9602,True,1538.0,1747.0
+range at service level 0.80,34,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9666,0.8794,0.9541,True,2266.0,5775.5
+range at service level 0.80,35,send back,"fill rate in a +25% demand surprise is 88.0%, below 90%",0.9673,0.8804,0.9903,True,1318.5,3899.5
+range at service level 0.80,36,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9663,0.8793,0.985,True,1072.0,1822.0
+range at service level 0.80,37,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9654,0.8787,0.9774,False,1131.0,1413.5
+range at service level 0.80,38,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9649,0.8782,0.9695,False,1224.5,1303.5
+range at service level 0.80,39,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9647,0.8777,0.9569,False,1480.0,1355.0
+range at service level 0.80,40,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9641,0.8774,0.9555,False,1336.0,1406.0
+range at service level 0.80,41,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9656,0.8788,0.9687,False,1411.0,1385.0
+range at service level 0.80,42,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9653,0.8787,0.9732,False,1282.5,1253.0
+range at service level 0.80,43,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9634,0.8768,0.9508,False,1343.0,1679.5
+range at service level 0.80,44,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9636,0.8768,0.9657,False,1122.5,1501.5
+range at service level 0.80,45,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9636,0.8764,0.9464,False,1598.0,1379.0
+range at service level 0.80,46,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.964,0.8767,0.9748,False,983.0,1258.0
+range at service level 0.80,47,send back,"fill rate in a +25% demand surprise is 87.8%, below 90% | expected cost $1,261 is above the current rule's $1,259",0.9641,0.8779,0.9551,False,1424.0,1292.0
+range at service level 0.80,48,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9657,0.879,0.9481,False,1958.0,2609.0
+range at service level 0.80,49,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9662,0.8795,0.9727,False,1564.0,2363.5
+range at service level 0.80,50,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9653,0.879,0.9705,False,1291.0,1854.0
+range at service level 0.80,51,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9633,0.876,0.949,False,1563.5,1976.0
+range at service level 0.80,52,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9634,0.8767,0.9217,False,2127.5,1442.0
+range at service level 0.80,53,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.964,0.8775,0.9657,False,1183.5,1260.5
+range at service level 0.80,54,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9643,0.8779,0.9883,False,771.5,1170.5
+range at service level 0.80,55,send back,"fill rate in a +25% demand surprise is 87.8%, below 90% | expected cost $1,347 is above the current rule's $1,327",0.9647,0.878,0.9262,False,2338.5,1868.0
+range at service level 0.80,56,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9654,0.8791,0.9631,False,1577.0,1563.5
+range at service level 0.80,57,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9637,0.8772,0.9558,False,1340.0,1238.0
+range at service level 0.80,58,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9643,0.8776,0.9851,False,889.5,1172.5
+range at service level 0.80,59,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9638,0.8771,0.9756,False,944.0,1045.5
+range at service level 0.80,60,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9648,0.878,0.9706,False,1179.0,1303.0
+range at service level 0.80,61,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9652,0.878,0.9764,False,1167.5,984.5
+range at service level 0.80,62,send back,"fill rate in a +25% demand surprise is 88.1%, below 90%",0.9676,0.8808,0.9828,True,1555.5,6504.5
+range at service level 0.80,63,send back,"fill rate in a +25% demand surprise is 88.0%, below 90%",0.9667,0.8798,0.9651,True,1908.5,6883.5
+range at service level 0.80,64,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9643,0.8782,0.975,True,1088.0,1432.5
+range at service level 0.80,65,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9641,0.8777,0.9535,True,1422.0,1400.5
+range at service level 0.80,66,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9636,0.8766,0.9569,False,1325.0,1607.0
+range at service level 0.80,67,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9631,0.8767,0.9461,False,1361.0,1284.5
+range at service level 0.80,68,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9633,0.8766,0.9692,False,1008.5,1194.0
+range at service level 0.80,69,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9658,0.8787,0.9718,False,1356.0,1660.5
+range at service level 0.80,70,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9649,0.8781,0.9413,False,1924.0,1623.0
+range at service level 0.80,71,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.964,0.8773,0.9674,False,1177.5,1477.5
+range at service level 0.80,72,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9645,0.8777,0.9811,False,1023.5,1369.5
+range at service level 0.80,73,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9649,0.8778,0.9721,False,1205.0,1823.5
+range at service level 0.80,74,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.964,0.877,0.9497,False,1503.0,1193.0
+range at service level 0.80,75,send back,"fill rate in a +25% demand surprise is 87.7%, below 90% | expected cost $1,299 is above the current rule's $1,209",0.9643,0.8773,0.9588,False,1420.0,1368.5
+range at service level 0.80,76,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9665,0.8793,0.9795,False,1345.5,3119.5
+range at service level 0.80,77,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9649,0.8775,0.9565,False,1653.5,1643.0
+range at service level 0.80,78,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9631,0.8766,0.9551,False,1228.5,1236.0
+range at service level 0.80,79,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9631,0.876,0.9726,False,1031.5,1368.5
+range at service level 0.80,80,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9636,0.8766,0.9516,False,1396.0,1465.5
+range at service level 0.80,81,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9639,0.8771,0.9714,False,1070.0,1060.5
+range at service level 0.80,82,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9644,0.8774,0.9841,False,907.0,1157.0
+range at service level 0.80,83,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9649,0.8781,0.9653,False,1344.0,1528.5
+range at service level 0.80,84,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9652,0.8783,0.9859,False,945.5,1248.5
+range at service level 0.80,85,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9639,0.8772,0.9873,False,892.0,1491.5
+range at service level 0.80,86,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9638,0.8767,0.9596,False,1317.0,1807.5
+range at service level 0.80,87,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9637,0.8772,0.9596,False,1217.0,1597.5
+range at service level 0.80,88,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9637,0.8766,0.9467,False,1535.0,1431.5
+range at service level 0.80,89,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9643,0.8774,0.9578,False,1318.5,1387.5
+range at service level 0.80,90,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9659,0.8793,0.9633,False,1473.0,2450.0
+range at service level 0.80,91,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9652,0.8782,0.9699,False,1285.5,1695.5
+range at service level 0.80,92,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9632,0.8768,0.9823,False,788.0,1216.0
+range at service level 0.80,93,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9624,0.8754,0.9581,False,1157.5,1049.5
+range at service level 0.80,94,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9618,0.8751,0.9613,False,1005.0,1249.0
+range at service level 0.80,95,send back,"fill rate in a +25% demand surprise is 87.5%, below 90% | expected cost $1,084 is above the current rule's $1,080",0.9618,0.8747,0.9702,False,937.0,1094.0
+range at service level 0.80,96,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9621,0.8756,0.9528,False,1147.0,1067.5
+range at service level 0.80,97,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9638,0.8766,0.9591,False,1336.0,1431.5
+range at service level 0.80,98,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9642,0.8774,0.9805,False,888.0,988.0
+range at service level 0.80,99,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9616,0.8751,0.9454,False,1185.0,1271.0
+range at service level 0.80,100,send back,"fill rate in a +25% demand surprise is 87.6%, below 90% | expected cost $1,048 is above the current rule's $986",0.9623,0.8755,0.9555,False,1181.5,1116.5
+range at service level 0.80,101,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.963,0.8765,0.9642,False,1123.5,1121.5
+range at service level 0.80,102,send back,"fill rate in a +25% demand surprise is 87.6%, below 90% | expected cost $1,035 is above the current rule's $941",0.9623,0.8756,0.9537,False,1186.5,990.5
+range at service level 0.80,103,send back,"fill rate in a +25% demand surprise is 87.6%, below 90% | expected cost $1,074 is above the current rule's $1,003",0.963,0.8763,0.953,False,1247.5,898.0
+range at service level 0.80,104,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9643,0.8773,0.9565,False,1373.5,1643.5
+range at service level 0.80,105,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9635,0.8764,0.9463,False,1632.5,1705.0
+range at service level 0.80,106,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9628,0.876,0.9672,False,1010.0,861.0
+range at service level 0.80,107,send back,"fill rate in a +25% demand surprise is 87.7%, below 90% | expected cost $1,032 is above the current rule's $1,004",0.963,0.8768,0.9658,False,968.0,1002.0
+range at service level 0.80,108,send back,"fill rate in a +25% demand surprise is 87.7%, below 90% | expected cost $1,104 is above the current rule's $1,094",0.9632,0.8767,0.9521,False,1308.5,932.5
+range at service level 0.80,109,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9616,0.8748,0.9581,False,1012.0,880.0
+range at service level 0.80,110,send back,"fill rate in a +25% demand surprise is 87.6%, below 90% | expected cost $1,055 is above the current rule's $998",0.9628,0.8757,0.9774,False,821.5,1116.0
+range at service level 0.80,111,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9642,0.877,0.9541,False,1539.5,1981.5
+range at service level 0.80,112,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9639,0.8766,0.9569,False,1399.5,1576.5
+range at service level 0.80,113,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9617,0.8752,0.9343,False,1385.0,1412.5
+range at service level 0.80,114,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9632,0.8767,0.9819,False,812.5,973.5
+range at service level 0.80,115,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9642,0.8777,0.976,False,1000.5,1278.0
+range at service level 0.80,116,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9633,0.876,0.9725,False,1001.0,1285.5
+range at service level 0.80,117,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9622,0.8759,0.9535,False,1069.0,968.0
+range at service level 0.80,118,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9642,0.8774,0.9742,False,1021.0,1302.5
+range at service level 0.80,119,send back,"fill rate in a +25% demand surprise is 87.8%, below 90%",0.9644,0.878,0.9683,False,1122.5,1728.0
+range at service level 0.80,120,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9621,0.8752,0.9581,False,981.5,899.0
+range at service level 0.80,121,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9618,0.8747,0.9658,False,882.5,1029.0
+range at service level 0.80,122,send back,"fill rate in a +25% demand surprise is 87.5%, below 90% | expected cost $1,015 is above the current rule's $944",0.9623,0.8751,0.9707,False,887.5,966.5
+range at service level 0.80,123,send back,"fill rate in a +25% demand surprise is 87.5%, below 90% | expected cost $1,047 is above the current rule's $960",0.9623,0.8753,0.9893,False,621.0,808.5
+range at service level 0.80,124,send back,"fill rate in a +25% demand surprise is 87.4%, below 90% | expected cost $972 is above the current rule's $919",0.9614,0.8744,0.9614,False,986.0,895.5
+range at service level 0.80,125,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.964,0.8774,0.9633,False,1248.0,1762.0
+range at service level 0.80,126,send back,"fill rate in a +25% demand surprise is 87.9%, below 90%",0.9652,0.8786,0.9847,False,923.0,2585.0
+range at service level 0.80,127,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9619,0.8747,0.9793,False,779.5,927.5
+range at service level 0.80,128,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9605,0.8737,0.9439,False,1148.0,1023.5
+range at service level 0.80,129,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9617,0.8748,0.9715,False,793.0,901.5
+range at service level 0.80,130,send back,"fill rate in a +25% demand surprise is 87.6%, below 90% | expected cost $981 is above the current rule's $965",0.9618,0.8758,0.9612,False,986.5,1001.0
+range at service level 0.80,131,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9606,0.8739,0.9558,False,912.0,1030.5
+range at service level 0.80,132,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9629,0.8759,0.9666,False,1034.0,1169.5
+range at service level 0.80,133,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9633,0.8766,0.97,False,1033.5,1425.5
+range at service level 0.80,134,send back,"fill rate in a +25% demand surprise is 87.4%, below 90% | expected cost $951 is above the current rule's $889",0.9611,0.8742,0.9594,False,962.5,769.5
+range at service level 0.80,135,send back,"fill rate in a +25% demand surprise is 87.5%, below 90% | expected cost $954 is above the current rule's $901",0.9617,0.8751,0.9608,False,976.5,978.5
+range at service level 0.80,136,send back,"fill rate in a +25% demand surprise is 87.5%, below 90% | expected cost $972 is above the current rule's $925",0.9615,0.8745,0.9723,False,780.5,808.5
+range at service level 0.80,137,send back,"fill rate in a +25% demand surprise is 87.5%, below 90% | expected cost $902 is above the current rule's $861",0.9611,0.8747,0.9646,False,844.0,911.5
+range at service level 0.80,138,send back,"fill rate in a +25% demand surprise is 87.4%, below 90% | expected cost $987 is above the current rule's $913",0.9612,0.8741,0.9775,False,741.0,778.0
+range at service level 0.80,139,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9635,0.8771,0.9482,False,1399.0,1547.5
+range at service level 0.80,140,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9627,0.8756,0.9566,False,1223.5,1205.0
+range at service level 0.80,141,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9615,0.875,0.9381,False,1253.0,868.0
+range at service level 0.80,142,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9629,0.8762,0.9868,False,654.0,665.5
+range at service level 0.80,143,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9622,0.8755,0.9792,False,724.5,825.0
+range at service level 0.80,144,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9617,0.8754,0.9545,False,1008.0,941.5
+range at service level 0.80,145,send back,"fill rate in a +25% demand surprise is 87.5%, below 90% | expected cost $929 is above the current rule's $884",0.9618,0.8754,0.9542,False,1040.0,904.0
+range at service level 0.80,146,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9626,0.8762,0.9577,False,1103.0,1297.0
+range at service level 0.80,147,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9631,0.876,0.9494,False,1412.0,2060.5
+range at service level 0.80,148,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9615,0.875,0.9632,False,916.0,1132.0
+range at service level 0.80,149,send back,"fill rate in a +25% demand surprise is 87.3%, below 90%",0.9604,0.8731,0.9799,False,632.0,880.0
+range at service level 0.80,150,send back,"fill rate in a +25% demand surprise is 87.2%, below 90%",0.9597,0.8723,0.9664,False,757.5,1025.0
+range at service level 0.80,151,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9609,0.8744,0.937,False,1253.5,1042.5
+range at service level 0.80,152,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9607,0.8738,0.9636,False,885.5,958.5
+range at service level 0.80,153,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9623,0.8757,0.9792,False,744.5,1242.0
+range at service level 0.80,154,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9629,0.8757,0.9878,False,724.5,1106.0
+range at service level 0.80,155,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9603,0.8738,0.9777,False,615.0,923.5
+range at service level 0.80,156,send back,"fill rate in a +25% demand surprise is 87.3%, below 90%",0.9599,0.8726,0.9404,False,1149.0,1060.0
+range at service level 0.80,157,send back,"fill rate in a +25% demand surprise is 87.1%, below 90%",0.9587,0.8711,0.9568,False,857.0,838.5
+range at service level 0.80,158,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9608,0.8737,0.9939,False,561.0,723.5
+range at service level 0.80,159,send back,"fill rate in a +25% demand surprise is 87.3%, below 90% | expected cost $843 is above the current rule's $833",0.9599,0.8732,0.9652,False,771.5,820.5
+range at service level 0.80,160,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9635,0.8769,0.9828,False,857.0,2177.0
+range at service level 0.80,161,send back,"fill rate in a +25% demand surprise is 87.7%, below 90%",0.9633,0.8767,0.985,False,751.5,1983.5
+range at service level 0.80,162,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9612,0.875,0.9726,False,716.5,777.5
+range at service level 0.80,163,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9616,0.8748,0.9906,False,580.0,878.0
+range at service level 0.80,164,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.961,0.8744,0.9836,False,611.0,688.0
+range at service level 0.80,165,send back,"fill rate in a +25% demand surprise is 87.5%, below 90% | expected cost $936 is above the current rule's $932",0.9617,0.8754,0.9731,False,764.0,670.5
+range at service level 0.80,166,send back,"fill rate in a +25% demand surprise is 87.4%, below 90% | expected cost $941 is above the current rule's $877",0.961,0.8743,0.9758,False,732.5,661.0
+range at service level 0.80,167,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9625,0.8757,0.9408,False,1484.0,1713.5
+range at service level 0.80,168,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9618,0.875,0.973,False,792.0,1096.5
+range at service level 0.80,169,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.96,0.8735,0.9727,False,670.0,780.0
+range at service level 0.80,170,send back,"fill rate in a +25% demand surprise is 87.4%, below 90% | expected cost $877 is above the current rule's $819",0.9602,0.8736,0.9712,False,782.0,925.0
+range at service level 0.80,171,send back,"fill rate in a +25% demand surprise is 87.4%, below 90% | expected cost $881 is above the current rule's $807",0.9607,0.8742,0.9719,False,719.0,723.0
+range at service level 0.80,172,send back,"fill rate in a +25% demand surprise is 87.3%, below 90% | expected cost $816 is above the current rule's $781",0.9599,0.8731,0.9569,False,883.0,865.5
+range at service level 0.80,173,send back,"fill rate in a +25% demand surprise is 87.4%, below 90% | expected cost $830 is above the current rule's $761",0.9604,0.8739,0.9688,False,740.5,802.0
+range at service level 0.80,174,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9617,0.8749,0.9869,False,643.0,883.0
+range at service level 0.80,175,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9615,0.8745,0.9675,False,912.0,1179.0
+range at service level 0.80,176,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9607,0.8744,0.9668,False,809.5,830.0
+range at service level 0.80,177,send back,"fill rate in a +25% demand surprise is 87.3%, below 90%",0.9591,0.8727,0.9561,False,803.5,752.0
+range at service level 0.80,178,send back,"fill rate in a +25% demand surprise is 87.0%, below 90%",0.9578,0.8704,0.9255,False,1179.0,916.5
+range at service level 0.80,179,send back,"fill rate in a +25% demand surprise is 87.1%, below 90% | expected cost $765 is above the current rule's $756",0.9583,0.8712,0.9662,False,678.0,726.0
+range at service level 0.80,180,send back,"fill rate in a +25% demand surprise is 87.1%, below 90%",0.9577,0.8712,0.9365,False,941.5,652.0
+range at service level 0.80,181,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9607,0.8739,0.9728,False,737.0,720.5
+range at service level 0.80,182,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9607,0.8737,0.9569,False,971.5,1073.5
+range at service level 0.80,183,send back,"fill rate in a +25% demand surprise is 87.0%, below 90% | expected cost $753 is above the current rule's $703",0.9573,0.8696,0.9436,False,907.0,747.0
+range at service level 0.80,184,send back,"fill rate in a +25% demand surprise is 87.0%, below 90% | expected cost $750 is above the current rule's $696",0.9573,0.8701,0.951,False,817.5,705.5
+range at service level 0.80,185,send back,"fill rate in a +25% demand surprise is 87.1%, below 90% | expected cost $771 is above the current rule's $740",0.9583,0.8711,0.9686,False,641.5,658.0
+range at service level 0.80,186,send back,"fill rate in a +25% demand surprise is 87.2%, below 90% | expected cost $787 is above the current rule's $776",0.9589,0.8718,0.9715,False,659.5,664.0
+range at service level 0.80,187,send back,"fill rate in a +25% demand surprise is 87.1%, below 90% | expected cost $763 is above the current rule's $710",0.9583,0.8712,0.9699,False,639.0,705.5
+range at service level 0.80,188,send back,"fill rate in a +25% demand surprise is 87.6%, below 90%",0.9621,0.8757,0.9614,False,1018.5,1675.0
+range at service level 0.80,189,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.961,0.8741,0.9614,False,855.5,1259.0
+range at service level 0.80,190,send back,"fill rate in a +25% demand surprise is 87.2%, below 90% | expected cost $785 is above the current rule's $722",0.9588,0.8718,0.9411,False,1023.5,1121.5
+range at service level 0.80,191,send back,"fill rate in a +25% demand surprise is 87.2%, below 90% | expected cost $780 is above the current rule's $705",0.9588,0.8716,0.9451,False,948.0,908.0
+range at service level 0.80,192,send back,"fill rate in a +25% demand surprise is 87.2%, below 90% | expected cost $781 is above the current rule's $697",0.9588,0.8715,0.9753,False,602.0,640.5
+range at service level 0.80,193,send back,"fill rate in a +25% demand surprise is 87.3%, below 90%",0.96,0.8732,0.9787,False,634.5,768.0
+range at service level 0.80,194,send back,"fill rate in a +25% demand surprise is 87.3%, below 90% | expected cost $822 is above the current rule's $808",0.9596,0.8726,0.9685,False,739.5,819.0
+range at service level 0.80,195,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9611,0.8737,0.9639,False,873.5,1528.5
+range at service level 0.80,196,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9608,0.874,0.983,False,560.5,790.0
+range at service level 0.80,197,send back,"fill rate in a +25% demand surprise is 87.2%, below 90% | expected cost $767 is above the current rule's $697",0.9586,0.8719,0.9565,False,780.5,644.0
+range at service level 0.80,198,send back,"fill rate in a +25% demand surprise is 87.1%, below 90% | expected cost $783 is above the current rule's $699",0.9584,0.8711,0.9704,False,638.5,623.0
+range at service level 0.80,199,send back,"fill rate in a +25% demand surprise is 87.1%, below 90% | expected cost $739 is above the current rule's $689",0.9582,0.8711,0.9465,False,874.5,747.0
+range at service level 0.80,200,send back,"fill rate in a +25% demand surprise is 87.1%, below 90% | expected cost $709 is above the current rule's $703",0.9579,0.8712,0.9573,False,715.5,702.5
+range at service level 0.80,201,send back,"fill rate in a +25% demand surprise is 87.2%, below 90% | expected cost $784 is above the current rule's $712",0.9589,0.8718,0.9791,False,537.0,539.0
+range at service level 0.80,202,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9608,0.8741,0.9714,False,751.5,819.0
+range at service level 0.80,203,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9614,0.8748,0.9832,False,647.0,962.0
+range at service level 0.80,204,send back,"fill rate in a +25% demand surprise is 87.2%, below 90%",0.9592,0.8725,0.9635,False,704.5,843.0
+range at service level 0.80,205,send back,"fill rate in a +25% demand surprise is 87.3%, below 90%",0.9599,0.8733,0.9679,False,779.5,813.0
+range at service level 0.80,206,send back,"fill rate in a +25% demand surprise is 87.1%, below 90% | expected cost $774 is above the current rule's $770",0.9582,0.8714,0.9494,False,879.0,880.0
+range at service level 0.80,207,send back,"fill rate in a +25% demand surprise is 87.2%, below 90% | expected cost $756 is above the current rule's $746",0.9589,0.8723,0.9668,False,646.5,663.5
+range at service level 0.80,208,send back,"fill rate in a +25% demand surprise is 87.1%, below 90% | expected cost $734 is above the current rule's $724",0.958,0.8712,0.9478,False,832.0,817.0
+range at service level 0.80,209,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9608,0.8738,0.9496,False,1128.5,1381.0
+range at service level 0.80,210,send back,"fill rate in a +25% demand surprise is 87.5%, below 90%",0.9617,0.8752,0.9641,False,926.0,1570.0
+range at service level 0.80,211,send back,"fill rate in a +25% demand surprise is 87.4%, below 90%",0.9604,0.8736,0.9713,False,724.5,1192.5
+range at service level 0.80,212,send back,"fill rate in a +25% demand surprise is 87.2%, below 90%",0.9594,0.8722,0.9596,False,816.5,854.5
+range at service level 0.80,213,send back,"fill rate in a +25% demand surprise is 87.1%, below 90%",0.9582,0.8706,0.9413,False,969.5,804.0
+"average forecast, no buffer",0,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,662 is above the current rule's $2,418",0.9009,0.774,0.9087,False,2454.0,2277.5
+"average forecast, no buffer",1,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,175 is above the current rule's $1,247",0.8987,0.7729,0.8975,False,2210.0,1115.5
+"average forecast, no buffer",2,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,300 is above the current rule's $1,390",0.8986,0.7722,0.8797,False,2785.5,1525.5
+"average forecast, no buffer",3,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,603 is above the current rule's $2,170",0.8993,0.7722,0.9058,False,2429.5,2232.5
+"average forecast, no buffer",4,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,303 is above the current rule's $1,185",0.8985,0.772,0.9137,False,1959.0,1067.5
+"average forecast, no buffer",5,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,355 is above the current rule's $1,168",0.8984,0.7715,0.9426,False,1395.0,1140.0
+"average forecast, no buffer",6,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,886 is above the current rule's $2,333",0.9007,0.7735,0.8675,False,3938.5,3013.0
+"average forecast, no buffer",7,send back,"fill rate 90.5% is below 95% | fill rate in a +25% demand surprise is 77.7%, below 90%",0.9046,0.7772,0.9328,True,2473.0,4607.5
+"average forecast, no buffer",8,send back,"fill rate 90.2% is below 95% | fill rate in a +25% demand surprise is 77.5%, below 90% | expected cost $2,773 is above the current rule's $2,056",0.9016,0.7749,0.902,True,2779.0,1731.0
+"average forecast, no buffer",9,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.5%, below 90% | expected cost $2,707 is above the current rule's $1,592",0.9013,0.7746,0.9229,True,2121.5,1299.0
+"average forecast, no buffer",10,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,768 is above the current rule's $1,608",0.9009,0.7739,0.879,True,3436.5,1855.5
+"average forecast, no buffer",11,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,315 is above the current rule's $1,231",0.8986,0.7725,0.911,False,2028.5,1193.0
+"average forecast, no buffer",12,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,291 is above the current rule's $1,219",0.8983,0.7722,0.8973,False,2320.5,1386.5
+"average forecast, no buffer",13,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,893 is above the current rule's $1,519",0.9014,0.7743,0.8933,False,3162.5,1278.0
+"average forecast, no buffer",14,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,885 is above the current rule's $1,522",0.9013,0.7738,0.8993,False,2950.0,1542.0
+"average forecast, no buffer",15,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,356 is above the current rule's $1,280",0.8987,0.7722,0.8974,False,2387.5,1251.5
+"average forecast, no buffer",16,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,335 is above the current rule's $1,247",0.8984,0.7719,0.8951,False,2418.0,1219.5
+"average forecast, no buffer",17,send back,"fill rate 90.0% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,491 is above the current rule's $1,235",0.8996,0.7731,0.9078,False,2282.5,1085.5
+"average forecast, no buffer",18,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,302 is above the current rule's $1,154",0.8989,0.7725,0.9174,False,1878.0,1196.5
+"average forecast, no buffer",19,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,292 is above the current rule's $1,135",0.8988,0.7724,0.8887,False,2539.5,1034.5
+"average forecast, no buffer",20,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,826 is above the current rule's $1,621",0.9011,0.7743,0.9341,False,1903.0,1216.5
+"average forecast, no buffer",21,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,928 is above the current rule's $1,957",0.9015,0.7742,0.869,False,3962.5,2769.0
+"average forecast, no buffer",22,send back,"fill rate 89.6% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $2,149 is above the current rule's $1,252",0.8959,0.7695,0.9026,False,2007.0,1194.0
+"average forecast, no buffer",23,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,085 is above the current rule's $1,219",0.8967,0.7707,0.8777,False,2504.0,1060.5
+"average forecast, no buffer",24,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,169 is above the current rule's $1,174",0.8969,0.7709,0.9222,False,1642.0,1035.0
+"average forecast, no buffer",25,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,108 is above the current rule's $1,124",0.8968,0.7709,0.9208,False,1622.0,1107.5
+"average forecast, no buffer",26,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $2,208 is above the current rule's $1,109",0.8966,0.7701,0.8807,False,2588.0,989.0
+"average forecast, no buffer",27,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,838 is above the current rule's $2,277",0.9013,0.7743,0.941,False,1733.5,1348.0
+"average forecast, no buffer",28,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,531 is above the current rule's $1,425",0.9007,0.7741,0.8578,False,3729.5,1763.5
+"average forecast, no buffer",29,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,189 is above the current rule's $1,331",0.8972,0.7711,0.8393,False,3624.0,1591.0
+"average forecast, no buffer",30,send back,"fill rate 90.2% is below 95% | fill rate in a +25% demand surprise is 77.5%, below 90%",0.9019,0.7748,0.9199,True,2353.5,2699.5
+"average forecast, no buffer",31,send back,"fill rate 90.0% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,715 is above the current rule's $2,011",0.8999,0.7733,0.9106,True,2427.5,1512.0
+"average forecast, no buffer",32,send back,"fill rate 90.2% is below 95% | fill rate in a +25% demand surprise is 77.5%, below 90% | expected cost $2,852 is above the current rule's $2,314",0.9021,0.7754,0.9216,True,2290.5,1782.5
+"average forecast, no buffer",33,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,807 is above the current rule's $1,717",0.9009,0.7736,0.8887,True,3187.0,1747.0
+"average forecast, no buffer",34,send back,"fill rate 90.5% is below 95% | fill rate in a +25% demand surprise is 77.7%, below 90%",0.9046,0.777,0.8786,True,4674.0,5775.5
+"average forecast, no buffer",35,send back,"fill rate 90.5% is below 95% | fill rate in a +25% demand surprise is 77.7%, below 90%",0.9055,0.7775,0.9587,True,1882.0,3899.5
+"average forecast, no buffer",36,send back,"fill rate 90.3% is below 95% | fill rate in a +25% demand surprise is 77.5%, below 90% | expected cost $3,186 is above the current rule's $2,390",0.9029,0.7754,0.9296,True,2322.0,1822.0
+"average forecast, no buffer",37,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,852 is above the current rule's $1,462",0.9008,0.7735,0.9154,False,2434.0,1413.5
+"average forecast, no buffer",38,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.5%, below 90% | expected cost $2,615 is above the current rule's $1,398",0.9013,0.7746,0.9004,False,2644.0,1303.5
+"average forecast, no buffer",39,send back,"fill rate 90.0% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,535 is above the current rule's $1,423",0.8999,0.7729,0.8856,False,2912.5,1355.0
+"average forecast, no buffer",40,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,291 is above the current rule's $1,549",0.8986,0.7722,0.8766,False,2838.0,1406.0
+"average forecast, no buffer",41,send back,"fill rate 90.2% is below 95% | fill rate in a +25% demand surprise is 77.5%, below 90% | expected cost $2,918 is above the current rule's $1,506",0.9017,0.7748,0.8982,False,3016.0,1385.0
+"average forecast, no buffer",42,send back,"fill rate 90.2% is below 95% | fill rate in a +25% demand surprise is 77.5%, below 90% | expected cost $2,876 is above the current rule's $1,513",0.9017,0.7746,0.9219,False,2290.5,1253.0
+"average forecast, no buffer",43,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,188 is above the current rule's $1,672",0.8973,0.7711,0.8649,False,2991.5,1679.5
+"average forecast, no buffer",44,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,326 is above the current rule's $1,523",0.8988,0.7725,0.8859,False,2654.5,1501.5
+"average forecast, no buffer",45,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,391 is above the current rule's $1,414",0.8983,0.7717,0.8687,False,3179.5,1379.0
+"average forecast, no buffer",46,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,428 is above the current rule's $1,331",0.8988,0.772,0.908,False,2214.0,1258.0
+"average forecast, no buffer",47,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,430 is above the current rule's $1,259",0.8992,0.7731,0.878,False,3008.0,1292.0
+"average forecast, no buffer",48,send back,"fill rate 90.2% is below 95% | fill rate in a +25% demand surprise is 77.5%, below 90% | expected cost $2,921 is above the current rule's $1,967",0.9022,0.775,0.8725,False,3925.5,2609.0
+"average forecast, no buffer",49,send back,"fill rate 90.3% is below 95% | fill rate in a +25% demand surprise is 77.6%, below 90% | expected cost $3,304 is above the current rule's $3,200",0.9033,0.7756,0.9259,False,2542.0,2363.5
+"average forecast, no buffer",50,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,563 is above the current rule's $1,881",0.9007,0.774,0.9225,False,2004.5,1854.0
+"average forecast, no buffer",51,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,412 is above the current rule's $1,470",0.8981,0.7717,0.8895,False,2643.5,1976.0
+"average forecast, no buffer",52,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,303 is above the current rule's $1,342",0.8977,0.7715,0.8284,False,4111.0,1442.0
+"average forecast, no buffer",53,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,421 is above the current rule's $1,314",0.8986,0.7725,0.9066,False,2243.5,1260.5
+"average forecast, no buffer",54,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,428 is above the current rule's $1,271",0.8987,0.772,0.9484,False,1283.0,1170.5
+"average forecast, no buffer",55,send back,"fill rate 90.0% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,611 is above the current rule's $1,327",0.9004,0.7736,0.8481,False,4168.5,1868.0
+"average forecast, no buffer",56,send back,"fill rate 90.2% is below 95% | fill rate in a +25% demand surprise is 77.5%, below 90% | expected cost $2,900 is above the current rule's $1,782",0.9023,0.7755,0.9086,False,2710.0,1563.5
+"average forecast, no buffer",57,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,315 is above the current rule's $1,355",0.8981,0.7717,0.8764,False,2858.5,1238.0
+"average forecast, no buffer",58,send back,"fill rate 90.0% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,537 is above the current rule's $1,419",0.8999,0.773,0.9381,False,1601.0,1172.5
+"average forecast, no buffer",59,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,260 is above the current rule's $1,209",0.8988,0.7725,0.9095,False,2016.5,1045.5
+"average forecast, no buffer",60,send back,"fill rate 90.0% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,579 is above the current rule's $1,429",0.9004,0.7738,0.9041,False,2487.0,1303.0
+"average forecast, no buffer",61,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,750 is above the current rule's $1,707",0.9008,0.7736,0.9221,False,2163.5,984.5
+"average forecast, no buffer",62,send back,"fill rate 90.6% is below 95% | fill rate in a +25% demand surprise is 77.9%, below 90%",0.9063,0.7786,0.9328,True,2908.0,6504.5
+"average forecast, no buffer",63,send back,"fill rate 90.5% is below 95% | fill rate in a +25% demand surprise is 77.7%, below 90%",0.9049,0.777,0.8925,True,4269.5,6883.5
+"average forecast, no buffer",64,send back,"fill rate 90.0% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,520 is above the current rule's $1,476",0.9003,0.7743,0.9243,True,1921.5,1432.5
+"average forecast, no buffer",65,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,317 is above the current rule's $1,367",0.8984,0.7723,0.8884,True,2561.5,1400.5
+"average forecast, no buffer",66,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,236 is above the current rule's $1,352",0.8972,0.7708,0.9032,False,2089.5,1607.0
+"average forecast, no buffer",67,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,029 is above the current rule's $1,420",0.897,0.771,0.8699,False,2624.5,1284.5
+"average forecast, no buffer",68,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,204 is above the current rule's $1,261",0.8976,0.7712,0.899,False,2181.5,1194.0
+"average forecast, no buffer",69,send back,"fill rate 90.2% is below 95% | fill rate in a +25% demand surprise is 77.5%, below 90% | expected cost $3,021 is above the current rule's $2,035",0.9023,0.7748,0.9117,False,2732.0,1660.5
+"average forecast, no buffer",70,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,612 is above the current rule's $1,386",0.9006,0.7737,0.8687,False,3545.5,1623.0
+"average forecast, no buffer",71,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,450 is above the current rule's $1,509",0.8993,0.773,0.9076,False,2254.0,1477.5
+"average forecast, no buffer",72,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,576 is above the current rule's $1,641",0.9005,0.7741,0.9418,False,1554.0,1369.5
+"average forecast, no buffer",73,send back,"fill rate 90.0% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,741 is above the current rule's $1,840",0.9005,0.7734,0.9058,False,2599.5,1823.5
+"average forecast, no buffer",74,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,341 is above the current rule's $1,223",0.8992,0.7728,0.8679,False,3142.5,1193.0
+"average forecast, no buffer",75,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,522 is above the current rule's $1,209",0.8993,0.7726,0.8968,False,2596.0,1368.5
+"average forecast, no buffer",76,send back,"fill rate 90.4% is below 95% | fill rate in a +25% demand surprise is 77.7%, below 90%",0.904,0.7766,0.9228,False,2772.5,3119.5
+"average forecast, no buffer",77,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,817 is above the current rule's $1,565",0.9011,0.7738,0.8828,False,3371.0,1643.0
+"average forecast, no buffer",78,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,116 is above the current rule's $1,444",0.8969,0.7709,0.875,False,2615.5,1236.0
+"average forecast, no buffer",79,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $2,303 is above the current rule's $1,357",0.8968,0.7705,0.9119,False,1957.5,1368.5
+"average forecast, no buffer",80,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,231 is above the current rule's $1,315",0.8978,0.7715,0.8869,False,2487.5,1465.5
+"average forecast, no buffer",81,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,374 is above the current rule's $1,299",0.8989,0.7727,0.9072,False,2178.0,1060.5
+"average forecast, no buffer",82,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,542 is above the current rule's $1,400",0.8988,0.772,0.9301,False,1773.5,1157.0
+"average forecast, no buffer",83,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,664 is above the current rule's $1,497",0.9011,0.7743,0.8906,False,2958.5,1528.5
+"average forecast, no buffer",84,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,846 is above the current rule's $1,922",0.9009,0.7739,0.9267,False,2115.0,1248.5
+"average forecast, no buffer",85,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,475 is above the current rule's $1,748",0.8988,0.7721,0.9488,False,1333.5,1491.5
+"average forecast, no buffer",86,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,393 is above the current rule's $1,534",0.8988,0.7723,0.8868,False,2696.5,1807.5
+"average forecast, no buffer",87,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,226 is above the current rule's $1,345",0.8988,0.7729,0.8913,False,2418.5,1597.5
+"average forecast, no buffer",88,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,274 is above the current rule's $1,284",0.8981,0.7713,0.8781,False,2749.5,1431.5
+"average forecast, no buffer",89,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,359 is above the current rule's $1,248",0.8981,0.7713,0.8821,False,2770.5,1387.5
+"average forecast, no buffer",90,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,871 is above the current rule's $2,181",0.9011,0.774,0.8967,False,3036.5,2450.0
+"average forecast, no buffer",91,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90% | expected cost $2,829 is above the current rule's $1,897",0.9013,0.7742,0.9036,False,2777.0,1695.5
+"average forecast, no buffer",92,send back,"fill rate 89.6% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $2,118 is above the current rule's $1,182",0.8957,0.7694,0.9331,False,1380.0,1216.0
+"average forecast, no buffer",93,send back,"fill rate 89.6% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $2,056 is above the current rule's $1,165",0.8958,0.77,0.8829,False,2310.0,1049.5
+"average forecast, no buffer",94,send back,"fill rate 89.6% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $1,881 is above the current rule's $1,203",0.8957,0.7704,0.8984,False,1833.5,1249.0
+"average forecast, no buffer",95,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $2,072 is above the current rule's $1,080",0.8951,0.7692,0.9055,False,1862.0,1094.0
+"average forecast, no buffer",96,send back,"fill rate 89.6% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $1,854 is above the current rule's $1,112",0.8959,0.7706,0.8952,False,1861.0,1067.5
+"average forecast, no buffer",97,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,374 is above the current rule's $1,280",0.8989,0.7723,0.8943,False,2485.0,1431.5
+"average forecast, no buffer",98,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,357 is above the current rule's $1,359",0.8993,0.7728,0.927,False,1718.0,988.0
+"average forecast, no buffer",99,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,793 is above the current rule's $1,027",0.8938,0.7685,0.8709,False,2239.5,1271.0
+"average forecast, no buffer",100,send back,"fill rate 89.6% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $2,003 is above the current rule's $986",0.8957,0.77,0.8958,False,1997.0,1116.5
+"average forecast, no buffer",101,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,135 is above the current rule's $1,123",0.8969,0.7709,0.9129,False,1800.0,1121.5
+"average forecast, no buffer",102,send back,"fill rate 89.6% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $1,976 is above the current rule's $941",0.8958,0.77,0.8862,False,2168.5,990.5
+"average forecast, no buffer",103,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,062 is above the current rule's $1,003",0.8965,0.7709,0.8841,False,2338.0,898.0
+"average forecast, no buffer",104,send back,"fill rate 90.0% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,389 is above the current rule's $1,510",0.8996,0.773,0.8786,False,2946.5,1643.5
+"average forecast, no buffer",105,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,415 is above the current rule's $1,463",0.8982,0.7718,0.8753,False,3003.5,1705.0
+"average forecast, no buffer",106,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,066 is above the current rule's $1,106",0.8969,0.7711,0.9023,False,1952.0,861.0
+"average forecast, no buffer",107,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $1,965 is above the current rule's $1,004",0.897,0.7715,0.8972,False,1967.5,1002.0
+"average forecast, no buffer",108,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,117 is above the current rule's $1,094",0.8973,0.7714,0.8722,False,2669.5,932.5
+"average forecast, no buffer",109,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,899 is above the current rule's $1,013",0.8944,0.7687,0.872,False,2364.5,880.0
+"average forecast, no buffer",110,send back,"fill rate 89.6% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $2,023 is above the current rule's $998",0.8963,0.7703,0.9187,False,1588.0,1116.0
+"average forecast, no buffer",111,send back,"fill rate 90.0% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,536 is above the current rule's $1,788",0.8998,0.773,0.8836,False,2975.5,1981.5
+"average forecast, no buffer",112,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,432 is above the current rule's $1,461",0.8992,0.7724,0.8903,False,2670.0,1576.5
+"average forecast, no buffer",113,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,781 is above the current rule's $1,231",0.8945,0.7691,0.8601,False,2402.5,1412.5
+"average forecast, no buffer",114,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,142 is above the current rule's $1,284",0.8968,0.7707,0.9305,False,1461.0,973.5
+"average forecast, no buffer",115,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90% | expected cost $2,366 is above the current rule's $1,620",0.8988,0.7723,0.9197,False,1879.0,1278.0
+"average forecast, no buffer",116,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,191 is above the current rule's $1,224",0.8978,0.7714,0.9181,False,1755.5,1285.5
+"average forecast, no buffer",117,send back,"fill rate 89.6% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $1,820 is above the current rule's $1,059",0.8958,0.7706,0.8702,False,2333.0,968.0
+"average forecast, no buffer",118,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,420 is above the current rule's $1,672",0.8994,0.7728,0.9136,False,2082.5,1302.5
+"average forecast, no buffer",119,send back,"fill rate 89.9% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,395 is above the current rule's $1,565",0.8992,0.7727,0.8938,False,2536.0,1728.0
+"average forecast, no buffer",120,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,801 is above the current rule's $986",0.8952,0.7695,0.8733,False,2217.5,899.0
+"average forecast, no buffer",121,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,843 is above the current rule's $988",0.8941,0.768,0.9003,False,1742.5,1029.0
+"average forecast, no buffer",122,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $1,943 is above the current rule's $944",0.8955,0.7695,0.9115,False,1641.5,966.5
+"average forecast, no buffer",123,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $1,985 is above the current rule's $960",0.8967,0.7712,0.9371,False,1239.0,808.5
+"average forecast, no buffer",124,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,834 is above the current rule's $919",0.8951,0.7694,0.8997,False,1745.5,895.5
+"average forecast, no buffer",125,send back,"fill rate 90.0% is below 95% | fill rate in a +25% demand surprise is 77.3%, below 90% | expected cost $2,352 is above the current rule's $1,692",0.8996,0.7733,0.8952,False,2450.0,1762.0
+"average forecast, no buffer",126,send back,"fill rate 90.1% is below 95% | fill rate in a +25% demand surprise is 77.4%, below 90%",0.9011,0.7742,0.9256,False,2009.0,2585.0
+"average forecast, no buffer",127,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $2,047 is above the current rule's $1,340",0.8954,0.7694,0.931,False,1364.0,927.5
+"average forecast, no buffer",128,send back,"fill rate 89.3% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,712 is above the current rule's $992",0.8933,0.7684,0.8638,False,2251.5,1023.5
+"average forecast, no buffer",129,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,812 is above the current rule's $973",0.8949,0.7695,0.9023,False,1684.0,901.5
+"average forecast, no buffer",130,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $1,857 is above the current rule's $965",0.8951,0.7698,0.8936,False,1887.5,1001.0
+"average forecast, no buffer",131,send back,"fill rate 89.2% is below 95% | fill rate in a +25% demand surprise is 76.7%, below 90% | expected cost $1,631 is above the current rule's $964",0.8922,0.7671,0.8721,False,1966.5,1030.5
+"average forecast, no buffer",132,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,164 is above the current rule's $1,264",0.8967,0.7707,0.8965,False,2176.5,1169.5
+"average forecast, no buffer",133,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,213 is above the current rule's $1,383",0.8973,0.771,0.9111,False,1913.0,1425.5
+"average forecast, no buffer",134,send back,"fill rate 89.3% is below 95% | fill rate in a +25% demand surprise is 76.7%, below 90% | expected cost $1,809 is above the current rule's $889",0.8931,0.7675,0.8862,False,1939.0,769.5
+"average forecast, no buffer",135,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,820 is above the current rule's $901",0.8938,0.768,0.8963,False,1773.0,978.5
+"average forecast, no buffer",136,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,843 is above the current rule's $925",0.8945,0.7689,0.903,False,1700.0,808.5
+"average forecast, no buffer",137,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,701 is above the current rule's $861",0.8937,0.7688,0.8968,False,1654.0,911.5
+"average forecast, no buffer",138,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,871 is above the current rule's $913",0.894,0.7683,0.932,False,1215.0,778.0
+"average forecast, no buffer",139,send back,"fill rate 89.6% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $2,134 is above the current rule's $1,289",0.8964,0.77,0.8808,False,2476.0,1547.5
+"average forecast, no buffer",140,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $2,088 is above the current rule's $1,222",0.8965,0.7704,0.9028,False,1955.5,1205.0
+"average forecast, no buffer",141,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,718 is above the current rule's $1,045",0.8941,0.769,0.8515,False,2540.0,868.0
+"average forecast, no buffer",142,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,004 is above the current rule's $1,233",0.897,0.7713,0.9354,False,1279.0,665.5
+"average forecast, no buffer",143,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,871 is above the current rule's $1,022",0.8951,0.7695,0.9193,False,1442.0,825.0
+"average forecast, no buffer",144,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,683 is above the current rule's $920",0.8945,0.7692,0.886,False,1811.5,941.5
+"average forecast, no buffer",145,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,760 is above the current rule's $884",0.8947,0.7693,0.8912,False,1832.5,904.0
+"average forecast, no buffer",146,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $1,997 is above the current rule's $1,301",0.8967,0.7708,0.8794,False,2379.0,1297.0
+"average forecast, no buffer",147,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,171 is above the current rule's $1,486",0.8974,0.771,0.8835,False,2468.5,2060.5
+"average forecast, no buffer",148,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,734 is above the current rule's $1,113",0.8938,0.7685,0.8972,False,1661.0,1132.0
+"average forecast, no buffer",149,send back,"fill rate 89.3% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,642 is above the current rule's $1,009",0.8932,0.768,0.921,False,1219.5,880.0
+"average forecast, no buffer",150,send back,"fill rate 89.2% is below 95% | fill rate in a +25% demand surprise is 76.6%, below 90% | expected cost $1,588 is above the current rule's $951",0.8917,0.7662,0.8991,False,1477.5,1025.0
+"average forecast, no buffer",151,send back,"fill rate 89.3% is below 95% | fill rate in a +25% demand surprise is 76.7%, below 90% | expected cost $1,680 is above the current rule's $938",0.8926,0.7674,0.8723,False,2000.5,1042.5
+"average forecast, no buffer",152,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,731 is above the current rule's $942",0.8935,0.7686,0.9016,False,1595.5,958.5
+"average forecast, no buffer",153,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,934 is above the current rule's $1,321",0.8954,0.7693,0.9217,False,1452.5,1242.0
+"average forecast, no buffer",154,send back,"fill rate 89.7% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90% | expected cost $2,107 is above the current rule's $1,805",0.8969,0.7709,0.9478,False,1128.5,1106.0
+"average forecast, no buffer",155,send back,"fill rate 89.2% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,631 is above the current rule's $1,041",0.8925,0.7677,0.9124,False,1332.5,923.5
+"average forecast, no buffer",156,send back,"fill rate 89.1% is below 95% | fill rate in a +25% demand surprise is 76.6%, below 90% | expected cost $1,632 is above the current rule's $967",0.8914,0.7662,0.8662,False,2024.5,1060.0
+"average forecast, no buffer",157,send back,"fill rate 89.0% is below 95% | fill rate in a +25% demand surprise is 76.5%, below 90% | expected cost $1,531 is above the current rule's $832",0.8898,0.7649,0.8868,False,1561.5,838.5
+"average forecast, no buffer",158,send back,"fill rate 89.3% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,748 is above the current rule's $1,161",0.8932,0.7677,0.9617,False,736.0,723.5
+"average forecast, no buffer",159,send back,"fill rate 89.1% is below 95% | fill rate in a +25% demand surprise is 76.6%, below 90% | expected cost $1,582 is above the current rule's $835",0.8912,0.7664,0.9043,False,1392.5,820.5
+"average forecast, no buffer",160,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.2%, below 90%",0.8983,0.772,0.9349,False,1497.0,2177.0
+"average forecast, no buffer",161,send back,"fill rate 89.8% is below 95% | fill rate in a +25% demand surprise is 77.1%, below 90%",0.8977,0.7715,0.9363,False,1418.5,1983.5
+"average forecast, no buffer",162,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $1,696 is above the current rule's $958",0.8943,0.7695,0.9043,False,1539.5,777.5
+"average forecast, no buffer",163,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,812 is above the current rule's $1,110",0.8946,0.7692,0.9475,False,957.5,878.0
+"average forecast, no buffer",164,send back,"fill rate 89.3% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,787 is above the current rule's $970",0.8934,0.7682,0.9197,False,1350.5,688.0
+"average forecast, no buffer",165,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,774 is above the current rule's $932",0.8944,0.7689,0.9126,False,1470.0,670.5
+"average forecast, no buffer",166,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,774 is above the current rule's $877",0.894,0.7689,0.9203,False,1338.0,661.0
+"average forecast, no buffer",167,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $2,050 is above the current rule's $1,279",0.8948,0.7683,0.8809,False,2310.5,1713.5
+"average forecast, no buffer",168,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,978 is above the current rule's $1,192",0.8947,0.7689,0.8938,False,2015.5,1096.5
+"average forecast, no buffer",169,send back,"fill rate 89.1% is below 95% | fill rate in a +25% demand surprise is 76.6%, below 90% | expected cost $1,539 is above the current rule's $836",0.891,0.7665,0.9118,False,1244.0,780.0
+"average forecast, no buffer",170,send back,"fill rate 89.2% is below 95% | fill rate in a +25% demand surprise is 76.7%, below 90% | expected cost $1,646 is above the current rule's $819",0.8922,0.7674,0.9199,False,1225.0,925.0
+"average forecast, no buffer",171,send back,"fill rate 89.2% is below 95% | fill rate in a +25% demand surprise is 76.7%, below 90% | expected cost $1,670 is above the current rule's $807",0.892,0.7668,0.9054,False,1462.0,723.0
+"average forecast, no buffer",172,send back,"fill rate 89.1% is below 95% | fill rate in a +25% demand surprise is 76.6%, below 90% | expected cost $1,531 is above the current rule's $781",0.8912,0.7662,0.9043,False,1336.0,865.5
+"average forecast, no buffer",173,send back,"fill rate 89.2% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,554 is above the current rule's $761",0.8924,0.7677,0.9117,False,1273.5,802.0
+"average forecast, no buffer",174,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 77.0%, below 90% | expected cost $1,935 is above the current rule's $1,406",0.8952,0.7695,0.9332,False,1256.0,883.0
+"average forecast, no buffer",175,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,897 is above the current rule's $1,292",0.8941,0.7678,0.9078,False,1647.5,1179.0
+"average forecast, no buffer",176,send back,"fill rate 89.2% is below 95% | fill rate in a +25% demand surprise is 76.7%, below 90% | expected cost $1,662 is above the current rule's $928",0.8922,0.7671,0.8985,False,1553.0,830.0
+"average forecast, no buffer",177,send back,"fill rate 89.0% is below 95% | fill rate in a +25% demand surprise is 76.5%, below 90% | expected cost $1,456 is above the current rule's $811",0.89,0.7651,0.8819,False,1580.5,752.0
+"average forecast, no buffer",178,send back,"fill rate 88.8% is below 95% | fill rate in a +25% demand surprise is 76.4%, below 90% | expected cost $1,434 is above the current rule's $787",0.8883,0.7636,0.8419,False,2100.5,916.5
+"average forecast, no buffer",179,send back,"fill rate 88.8% is below 95% | fill rate in a +25% demand surprise is 76.3%, below 90% | expected cost $1,428 is above the current rule's $756",0.8882,0.7632,0.8964,False,1318.5,726.0
+"average forecast, no buffer",180,send back,"fill rate 88.7% is below 95% | fill rate in a +25% demand surprise is 76.3%, below 90% | expected cost $1,318 is above the current rule's $770",0.8873,0.763,0.8457,False,1883.0,652.0
+"average forecast, no buffer",181,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,687 is above the current rule's $988",0.8937,0.7688,0.931,False,1108.5,720.5
+"average forecast, no buffer",182,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,690 is above the current rule's $1,003",0.8935,0.7683,0.8968,False,1629.0,1073.5
+"average forecast, no buffer",183,send back,"fill rate 88.7% is below 95% | fill rate in a +25% demand surprise is 76.2%, below 90% | expected cost $1,396 is above the current rule's $703",0.8873,0.7623,0.8745,False,1581.5,747.0
+"average forecast, no buffer",184,send back,"fill rate 88.7% is below 95% | fill rate in a +25% demand surprise is 76.2%, below 90% | expected cost $1,390 is above the current rule's $696",0.8872,0.7623,0.8738,False,1569.5,705.5
+"average forecast, no buffer",185,send back,"fill rate 88.8% is below 95% | fill rate in a +25% demand surprise is 76.3%, below 90% | expected cost $1,441 is above the current rule's $740",0.8881,0.763,0.891,False,1403.5,658.0
+"average forecast, no buffer",186,send back,"fill rate 88.8% is below 95% | fill rate in a +25% demand surprise is 76.3%, below 90% | expected cost $1,484 is above the current rule's $776",0.8883,0.763,0.9187,False,1082.0,664.0
+"average forecast, no buffer",187,send back,"fill rate 88.9% is below 95% | fill rate in a +25% demand surprise is 76.4%, below 90% | expected cost $1,420 is above the current rule's $710",0.8887,0.7636,0.8984,False,1287.5,705.5
+"average forecast, no buffer",188,send back,"fill rate 89.5% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90%",0.8948,0.7691,0.9028,False,1698.5,1675.0
+"average forecast, no buffer",189,send back,"fill rate 89.2% is below 95% | fill rate in a +25% demand surprise is 76.7%, below 90% | expected cost $1,695 is above the current rule's $1,187",0.8924,0.7669,0.8781,False,1952.5,1259.0
+"average forecast, no buffer",190,send back,"fill rate 88.9% is below 95% | fill rate in a +25% demand surprise is 76.4%, below 90% | expected cost $1,472 is above the current rule's $722",0.8887,0.764,0.8755,False,1623.5,1121.5
+"average forecast, no buffer",191,send back,"fill rate 88.8% is below 95% | fill rate in a +25% demand surprise is 76.3%, below 90% | expected cost $1,468 is above the current rule's $707",0.8883,0.7633,0.8717,False,1705.0,908.0
+"average forecast, no buffer",192,send back,"fill rate 88.9% is below 95% | fill rate in a +25% demand surprise is 76.4%, below 90% | expected cost $1,465 is above the current rule's $697",0.889,0.7637,0.9073,False,1217.0,640.5
+"average forecast, no buffer",193,send back,"fill rate 89.1% is below 95% | fill rate in a +25% demand surprise is 76.6%, below 90% | expected cost $1,594 is above the current rule's $944",0.8911,0.7664,0.9277,False,1072.0,768.0
+"average forecast, no buffer",194,send back,"fill rate 89.0% is below 95% | fill rate in a +25% demand surprise is 76.6%, below 90% | expected cost $1,547 is above the current rule's $808",0.8903,0.7655,0.9005,False,1386.0,819.0
+"average forecast, no buffer",195,send back,"fill rate 89.3% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,828 is above the current rule's $1,460",0.8933,0.7676,0.8882,False,1947.0,1528.5
+"average forecast, no buffer",196,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.9%, below 90% | expected cost $1,697 is above the current rule's $1,079",0.8941,0.7689,0.9233,False,1236.5,790.0
+"average forecast, no buffer",197,send back,"fill rate 88.9% is below 95% | fill rate in a +25% demand surprise is 76.4%, below 90% | expected cost $1,431 is above the current rule's $697",0.8886,0.7641,0.8721,False,1659.5,644.0
+"average forecast, no buffer",198,send back,"fill rate 88.8% is below 95% | fill rate in a +25% demand surprise is 76.3%, below 90% | expected cost $1,470 is above the current rule's $699",0.888,0.7626,0.9009,False,1298.5,623.0
+"average forecast, no buffer",199,send back,"fill rate 88.8% is below 95% | fill rate in a +25% demand surprise is 76.2%, below 90% | expected cost $1,380 is above the current rule's $689",0.8875,0.7625,0.856,False,1775.0,747.0
+"average forecast, no buffer",200,send back,"fill rate 88.7% is below 95% | fill rate in a +25% demand surprise is 76.2%, below 90% | expected cost $1,315 is above the current rule's $703",0.8871,0.7623,0.893,False,1247.5,702.5
+"average forecast, no buffer",201,send back,"fill rate 88.9% is below 95% | fill rate in a +25% demand surprise is 76.4%, below 90% | expected cost $1,471 is above the current rule's $712",0.8888,0.7636,0.9091,False,1202.0,539.0
+"average forecast, no buffer",202,send back,"fill rate 89.3% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,698 is above the current rule's $1,075",0.893,0.7678,0.9084,False,1452.0,819.0
+"average forecast, no buffer",203,send back,"fill rate 89.3% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,772 is above the current rule's $1,373",0.8931,0.7675,0.9368,False,1075.0,962.0
+"average forecast, no buffer",204,send back,"fill rate 89.0% is below 95% | fill rate in a +25% demand surprise is 76.5%, below 90% | expected cost $1,471 is above the current rule's $869",0.8896,0.7646,0.88,False,1622.5,843.0
+"average forecast, no buffer",205,send back,"fill rate 89.2% is below 95% | fill rate in a +25% demand surprise is 76.7%, below 90% | expected cost $1,629 is above the current rule's $1,179",0.8916,0.7666,0.9128,False,1309.0,813.0
+"average forecast, no buffer",206,send back,"fill rate 88.7% is below 95% | fill rate in a +25% demand surprise is 76.2%, below 90% | expected cost $1,454 is above the current rule's $778",0.8867,0.7616,0.8725,False,1644.0,880.0
+"average forecast, no buffer",207,send back,"fill rate 88.9% is below 95% | fill rate in a +25% demand surprise is 76.4%, below 90% | expected cost $1,414 is above the current rule's $746",0.8886,0.7636,0.9075,False,1182.0,663.5
+"average forecast, no buffer",208,send back,"fill rate 88.7% is below 95% | fill rate in a +25% demand surprise is 76.2%, below 90% | expected cost $1,368 is above the current rule's $726",0.887,0.7624,0.8617,False,1727.0,817.0
+"average forecast, no buffer",209,send back,"fill rate 89.3% is below 95% | fill rate in a +25% demand surprise is 76.7%, below 90% | expected cost $1,805 is above the current rule's $1,328",0.8927,0.7672,0.8849,False,1944.5,1381.0
+"average forecast, no buffer",210,send back,"fill rate 89.4% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,882 is above the current rule's $1,600",0.894,0.7683,0.896,False,1857.0,1570.0
+"average forecast, no buffer",211,send back,"fill rate 89.3% is below 95% | fill rate in a +25% demand surprise is 76.8%, below 90% | expected cost $1,635 is above the current rule's $1,175",0.893,0.7681,0.8992,False,1533.0,1192.5
+"average forecast, no buffer",212,send back,"fill rate 89.1% is below 95% | fill rate in a +25% demand surprise is 76.6%, below 90% | expected cost $1,513 is above the current rule's $890",0.891,0.7657,0.8921,False,1489.5,854.5
+"average forecast, no buffer",213,send back,"fill rate 89.0% is below 95% | fill rate in a +25% demand surprise is 76.5%, below 90% | expected cost $1,421 is above the current rule's $805",0.8896,0.7645,0.8583,False,1860.0,804.0
