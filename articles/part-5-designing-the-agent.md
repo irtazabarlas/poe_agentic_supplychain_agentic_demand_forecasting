@@ -29,7 +29,7 @@ Every night, for each of 100 store-product pairs, somebody has to decide how man
 - Take requests that vary: "what if it is 5 degrees hotter," "why did you cut store 12," "there is a street festival near store 12 on Saturday."
 - Ask a person to approve, and record why they overrode.
 
-Look at that list. The first three are arithmetic. They have right answers, and I want them exact and repeatable. The last two are judgment and conversation, and they vary from day to day. My working view since Part 1 is that models and optimizers do the arithmetic, and agents handle the rest.
+Look at that list. The first three are arithmetic. They have right answers, and they need to be exact and repeatable. The last two are judgment and conversation, and they vary from day to day. The split from Part 1 applies: models and optimizers do the arithmetic, and agents handle the rest.
 
 ### Five ways to build it
 
@@ -81,7 +81,7 @@ I choose an orchestrator with workers, with a gate in code.
 
 ![Five boxes in a row: the planner asks, the orchestrator splits the request, the workers do the work, a gate checks, and the planner decides. The orchestrator is a language model, the workers and gate are ordinary code, and the planner is a person](images/part5-chosen-design.png)
 
-I want to be honest about what this choice costs.
+Here is what the choice costs.
 
 - **The gate is mine to build.** The architecture does not give me the second test. I get it by writing code around the model, so a plan without a passing check cannot reach a person.
 - **It is the dearest option that passes.** A fixed workflow is cheaper, more repeatable and easier to trace. The orchestrator pays for itself only because requests vary.
@@ -116,7 +116,7 @@ The model makes the calls in steps 2 to 8. The gate in step 9 does not depend on
 
 ## What a tool returns
 
-My working view is that the agent should not do the arithmetic. It should call a tool and explain the answer. Each worker is wrapped as a tool with one question in and one answer out.
+The agent should not do the arithmetic. It should call a tool and explain the answer. Each worker is wrapped as a tool with one question in and one answer out.
 
 ![Four boxes: the planner asks a question, the agent makes a tool call, the tool answers with the number and caveats, and the agent explains the number and its limits](images/part5-agent-and-tool.png)
 
@@ -224,7 +224,7 @@ assert len(out["refusals"]) == 1
 
 The model's message says the plan is sent. The desk says there is no plan. The planner sees the desk's version.
 
-Tests that pass on the first run make me suspicious, so I tried to break the gate. I removed five conditions from `desk.py` one at a time: the check being required, the fingerprint match, the rejection of a sent-back plan, the confirmation of adjustments, and the service-level bounds. Each time the test suite failed. Then I restored the file. This does not prove the tests are complete. It does show that each of those five rules has a test that depends on it.
+A test suite that passes on its first run proves little until it has failed on purpose, so I tried to break the gate. I removed five conditions from `desk.py` one at a time: the check being required, the fingerprint match, the rejection of a sent-back plan, the confirmation of adjustments, and the service-level bounds. Each time the test suite failed. Then I restored the file. This does not prove the tests are complete. It does show that each of those five rules has a test that depends on it.
 
 ## What I would not claim
 

@@ -47,7 +47,7 @@ Now the scores. I scored each model against the true expected demand, which I ca
 
 Trained on raw sales, the forecast ran **4.0% below true demand**. On weekends it was 6.6% low. Treating a sold-out day as "at least" cut the gap roughly in half, to 2.0%. Using the time of the last sale left it at +0.2%.
 
-I expected the damage to show up in heat waves. It did not. Forecasts were about as low on heat-wave days (4.3%) as on other days (3.9%), even though stores lost more demand in heat waves, 7.5% against 3.3%. My best guess is that the model learns the effect of heat from all the ordinary warm days, so one hot week does not distort it much. I have not tested that.
+The damage did not concentrate in heat waves. Forecasts were about as low on heat-wave days (4.3%) as on other days (3.9%), even though stores lost more demand in heat waves, 7.5% against 3.3%. A likely reason is that the model learns the effect of heat from all the ordinary warm days, so one hot week does not distort it much. That is untested.
 
 The weekend result matches the first look at the data in Part 2. Weekend shelves run short, so stores lost 6.3% of weekend demand against 2.2% on weekdays, and that is where raw sales mislead most.
 
@@ -73,7 +73,7 @@ Everything so far gives one number per store-product-day: the expected demand. A
 
 The idea is the newsvendor rule from inventory theory. If running short costs $6 a case and a case left over costs $0.50, it is worth covering about 92% of the days: $6 ÷ ($6 + $0.50) = 0.923. I made up both costs, and the article calls them assumptions wherever it uses them. A leftover case here is carried to the next day, not thrown away, so I count only the cost of keeping it for a night.
 
-To cover 92% of days, I need to know how jumpy demand is around the forecast. I model it as the forecast times a day-to-day wobble. A single number, `r`, sets how large the wobble is. Small `r` means jumpy days. I estimate `r` from the training months only, using the corrected demand from the method above, and then ask for the smallest number of cases that covers a given share of days.
+Covering 92% of days takes a measure of how jumpy demand is around the forecast. I model it as the forecast times a day-to-day wobble. A single number, `r`, sets how large the wobble is. Small `r` means jumpy days. I estimate `r` from the training months only, using the corrected demand from the method above, and then ask for the smallest number of cases that covers a given share of days.
 
 ```python
 def estimate_dispersion(demand_estimate, mean):
@@ -98,7 +98,7 @@ The estimate came out at r = 21.6. The simulation uses 25, so the planner-visibl
 ## What I would not claim
 
 - The data and the stores are simulated.
-- The models are simple, and I have not tried the fancier ones.
+- The models are deliberately simple. Fancier models are outside this series.
 - The range assumes one fixed amount of day-to-day wobble for every store and product. Real demand may not behave that way.
 - The best method depends on assumptions that real data may not meet.
 - Both costs, $6 and $0.50, are made up.

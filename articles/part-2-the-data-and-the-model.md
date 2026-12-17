@@ -8,13 +8,13 @@
 - So the data is simulated: 73,100 rows, one per product per store per day. I made up the stores, so I know what shoppers wanted on every day.
 - It has patterns I planted. Water sells far more in the heat and juice barely moves. Promotions arrive with summer. Weekend shelves run dry.
 - The model is simple. Expected cases for a day are a store's usual level, times a weekend boost, a heat boost and a promotion boost. The whole thing is under 100 lines of Python.
-- I try four ways of treating a sold-out day when training it. Each one changes a single line. Part 3 scores them.
+- I compare four ways of treating a sold-out day in training. Each one changes a single line. Part 3 scores them.
 
 ## Where we are
 
 In Part 1, a store sold out of water on a hot Sunday. Shoppers wanted 1,802 cases and the stores sold 1,497. The 305 missing cases are in no report.
 
-The question is how much that distortion costs a forecast. Before I can answer it, I need two things: data where the missing cases are known, and a model to test. This part builds both. Part 3 runs the test.
+The question is how much that distortion costs a forecast. Answering it takes two things: data where the missing cases are known, and a model to test. This part builds both. Part 3 runs the test.
 
 ## What the simulated data looks like
 
@@ -190,10 +190,10 @@ def fit_all_methods(rows, truth_rows, stores):
     }
 ```
 
-## What I would not claim yet
+## What I would not claim
 
 - The data and the stores are simulated.
-- The model is simple, and I have not tried the fancier ones.
+- The model is deliberately simple. Fancier models are outside this series.
 - The Poisson assumption says day-to-day noise is milder than it is in my simulation. A model that allowed for spikier days might behave differently.
 - I have scored nothing yet. That is Part 3.
 
