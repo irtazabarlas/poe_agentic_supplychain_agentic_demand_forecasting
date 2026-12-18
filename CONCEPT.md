@@ -28,7 +28,7 @@ Synthetic data is a design choice: we plant the truth (real demand, real promoti
 
 | # | Module | Methods | Posting requirement |
 |---|--------|---------|---------------------|
-| 1 | Demand forecast | Censored demand, quantile forecasting, gradient boosting vs. baselines | Forecasting, predictive models |
+| 1 | Demand forecast | Censored demand and quantile forecasting. A log-linear Poisson model, chosen over linear regression, random forest and gradient boosting against written criteria, on fixed fit, selection, test and independent sets | Forecasting, predictive models |
 | 2 | Replenishment and allocation | Newsvendor, linear/integer programming under limited supply and truck capacity | Optimization, complexity and trade-offs |
 | 3 | Digital twin | Simulate stockouts, waste, service level and cost for each policy | Simulation |
 | 4 | Did it work? | A/B or switchback test design, difference-in-differences for promotion lift | Causal methods, experimentation |
@@ -56,7 +56,7 @@ Modules 1 to 3, plain versions. Done when one chart compares three policies on t
 
 Plus one article: "Sold out is not the same as demand."
 
-**Status (2026-12-16):** modules 1 to 3 are built and compared in `run_policies.py`; results are in Part 4 of the series.
+**Status (2026-12-16):** modules 1 to 3 are built and compared in `run_policies.py`; results are in Part 5 of the series.
 
 ## Phase 2: the plant decision
 
@@ -83,4 +83,5 @@ Interview the people who make the decision. With no access to a real bottler, wr
 | 2026-12-16 | In the twin, most of the saving came from using weather, weekday and promotion (about $69k of $95k). Correcting sold-out days added 1%, the cost-based range 1.3%, and the range matters more when a lost case costs far more than a leftover one | Not yet taken |
 | 2026-12-17 | Rules that must always hold go in code, not the prompt. A real model followed the prompt in 21 of 21 runs, so the gate was never tested by it; the tests and a scripted misbehaving model are what show it works | Not yet taken |
 | 2026-12-17 | A randomized store holdout recovered the true saving (33.1%); before/after was off by -6 to +9 points depending on the switch date. Always check an impact estimate against a counterfactual you can compute | Not yet taken |
+| 2026-12-17 | Choose a model against criteria written first, with the data splits fixed before any scoring: fit and selection sets choose, the test set is scored once, independent datasets check that the result is not luck. Four families trained on sales all ran 4% to 5% low, and all landed near zero when trained on true demand, so the bias comes from the data. The Poisson model won partly because the simulator is built the way it assumes | Not yet taken |
 | 2026-12-17 | Two harness bugs gave plausible wrong numbers: rows in a different order from the arrays (totals matched), and a model subprocess that could see connected services. Compare series one by one, and check what a model can see | Not yet taken |

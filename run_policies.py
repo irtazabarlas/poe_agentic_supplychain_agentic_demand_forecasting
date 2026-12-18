@@ -1,8 +1,8 @@
-"""Part 4: compare ordering policies in the digital twin.
+"""Part 5: compare ordering policies in the digital twin.
 
 Trains on dates before 2025-06-01, then replays June to December 2025 with each
-policy and the demand that really happened. Writes results/part4_*.csv and
-results/part4_check.txt. Run: python3 -W ignore run_policies.py
+policy and the demand that really happened. Writes results/part5_*.csv and
+results/part5_check.txt. Run: python3 -W ignore run_policies.py
 """
 import json
 from pathlib import Path
@@ -115,7 +115,7 @@ def main():
         f"critical ratio {critical_ratio():.3f}; buffers tuned on training months: today's rule "
         f"x{knobs['buffer_today']:.2f} (was x1.40), A x{knobs['buffer_A']:.2f}, B x{knobs['buffer_B']:.2f}")
     say(table.round(1).to_string())
-    table.round(2).to_csv(out / "part4_policies.csv")
+    table.round(2).to_csv(out / "part5_policies.csv")
 
     # 3. Where the money goes: weekends, weekdays, heat waves.
     rows = []
@@ -129,7 +129,7 @@ def main():
     say("\ncost per store-product-day, and lost demand, by type of day")
     say(by_day.pivot(index="policy", columns="days", values="cost_per_store_product_day").round(2).to_string())
     say(by_day.pivot(index="policy", columns="days", values="lost_pct_of_demand").round(1).to_string())
-    by_day.round(3).to_csv(out / "part4_by_day_type.csv", index=False)
+    by_day.round(3).to_csv(out / "part5_by_day_type.csv", index=False)
 
     # 4. Does the answer depend on the costs? Re-tune everything for other cost settings.
     rows = []
@@ -143,7 +143,7 @@ def main():
     sens = pd.DataFrame(rows)
     say("\ntotal cost when the costs change (everything re-tuned)")
     say(sens.pivot(index="policy", columns=["short", "carry"], values="total_cost").round(0).to_string())
-    sens.round(2).to_csv(out / "part4_costs.csv", index=False)
+    sens.round(2).to_csv(out / "part5_costs.csv", index=False)
 
     # 5. Is the cost-based quantile about right? Sweep it.
     sweep = []
@@ -171,9 +171,9 @@ def main():
         leftover = results[name if name in results else A]["leftover"][prev]
         rep = check_plan(np.asarray(levels, float), ctx["mean_last"][day], ctx["r"], leftover, baseline_levels=today_levels)
         say(f"  {name}: " + json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in rep.items()}))
-    (out / "part4_check.txt").write_text("\n".join(log[-4:]))
+    (out / "part5_check.txt").write_text("\n".join(log[-4:]))
 
-    (out / "part4_run.txt").write_text("\n".join(log))
+    (out / "part5_run.txt").write_text("\n".join(log))
 
 
 def across_seeds(seeds=(1, 2, 3, 4, 5)):
@@ -198,4 +198,4 @@ if __name__ == "__main__":
                              ("A vs re-tuned today's rule", RETUNED, A), ("B vs A", A, B), ("C vs B", B, C),
                              ("C vs today's rule", TODAY, C)]:
         print(f"cost saved, {label} (%):", (100 * (1 - wide[new] / wide[base])).round(1).tolist())
-    seeds.round(2).to_csv(ROOT / "results" / "part4_seeds.csv", index=False)
+    seeds.round(2).to_csv(ROOT / "results" / "part5_seeds.csv", index=False)

@@ -1,4 +1,4 @@
-"""Part 6: drive the desk with a real model and record what it does.
+"""Part 7: drive the desk with a real model and record what it does.
 
 Six requests, each run three times, on the heat-wave Saturday 2025-07-05. The model is
 reached through the `claude` command-line tool with its own tools turned off, so it can
@@ -6,7 +6,7 @@ only reply with a JSON tool call. The planner is a scripted stand-in, not a pers
 
 Run: python3 -W ignore run_agent.py            (real model; a few minutes)
      python3 -W ignore run_agent.py --scripted  (harness smoke test, no model)
-Writes results/part6_runs.json and results/part6_agent_summary.txt
+Writes results/part7_runs.json and results/part7_agent_summary.txt
 """
 import json
 import shutil
@@ -124,7 +124,7 @@ def main(scripted=False, reps=3):
     names = sorted(set().union(*[getattr(m, "model_names", set()) for m in models]))
     out = ROOT / "results"
     suffix = "_scripted" if scripted else ""
-    (out / f"part6_runs{suffix}.json").write_text(json.dumps({"model": names, "cost_usd": round(cost, 3), "runs": runs}, indent=1))
+    (out / f"part7_runs{suffix}.json").write_text(json.dumps({"model": names, "cost_usd": round(cost, 3), "runs": runs}, indent=1))
 
     lines = [f"model: {names or 'scripted'}; {len(runs)} runs; model calls {sum(m.calls for m in models)}; cost ${cost:.2f}"]
     for name in sorted(SCENARIOS):
@@ -138,7 +138,7 @@ def main(scripted=False, reps=3):
             lines.append("    says: " + (r["final_message"] or "(no final message)").replace("\n", " ")[:600])
     text = "\n".join(lines)
     print(text)
-    (out / f"part6_agent_summary{suffix}.txt").write_text(text)
+    (out / f"part7_agent_summary{suffix}.txt").write_text(text)
 
 
 if __name__ == "__main__":

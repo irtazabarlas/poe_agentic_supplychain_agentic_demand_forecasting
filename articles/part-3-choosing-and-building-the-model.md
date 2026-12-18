@@ -1,74 +1,23 @@
-# A simulated shelf: the data and the model
+# Choosing and building the model
 
-*Part 2 of 6. AI and agentic design patterns in the supply chain: setting up the experiment.*
+*Part 3 of 7. AI and agentic design patterns in the supply chain: a model family chosen against criteria, and the model built.*
 
 ## TL;DR
 
-- In Part 1 I said a sold-out shelf hides demand. To measure how much, I need data where I know the hidden part.
-- So the data is simulated: 73,100 rows, one per product per store per day. I made up the stores, so I know what shoppers wanted on every day.
-- It has patterns I planted. Water sells far more in the heat and juice barely moves. Promotions arrive with summer. Weekend shelves run dry.
-- I compare four model families (linear regression, log-linear Poisson, random forest, gradient boosting) on stated criteria, with the train, test and independent validation sets defined up front. The log-linear Poisson model wins, and I say what that comparison favors.
+- Four candidate model families (linear regression, log-linear Poisson, random forest, gradient boosting), judged on six criteria that I wrote before looking at any scores.
+- The decisive criterion is whether a family can take the "at least" treatment of a sold-out day. Only the Poisson model can, as it stands.
+- On the selection months the Poisson model also had the lowest error, with gradient boosting second.
+- The simulator builds demand the way the Poisson model assumes, so the comparison favors it. On real data, boosting could match or beat it.
 - The chosen model is simple. Expected cases for a day are a store's usual level, times a weekend boost, a heat boost and a promotion boost. The whole thing is under 100 lines of Python.
-- I compare four ways of treating a sold-out day in training. Each one changes a single line. Part 3 scores them.
+- I compare four ways of treating a sold-out day in training. Each one changes a single line. Part 4 scores them.
 
 ## Where we are
 
-In Part 1, a store sold out of water on a hot Sunday. Shoppers wanted 1,802 cases and the stores sold 1,497. The 305 missing cases are in no report.
-
-The question is how much that distortion costs a forecast. Answering it takes two things: data where the missing cases are known, and a model to test. This part builds both. Part 3 runs the test.
-
-## What the simulated data looks like
-
-I made the data up, so I know the answer. That is the point. Real data never tells you what shoppers wanted on a day the shelf went empty, and this data can.
-
-Each row is one product in one store on one day. There are 20 stores, 5 products (water, cola, sports drink, juice, iced tea) and 731 days, from January 2024 to December 2025. That makes 73,100 rows.
-
-The data comes in two files. The first is what a planner would have: the stock on the shelf in the morning, what sold, whether it sold out, and the hour of the last sale. It also has the day-ahead temperature forecast and whether the product was on promotion. The second file holds what really happened, including how much shoppers wanted. The models never read it. The only exception is the reference model, which I use as a ceiling.
-
-Here are five days for water at store 7, in July 2025:
-
-```
-date        temp_fc  promo  stock  sold  sold_out  last_sale | wanted  lost
-2025-07-03     36.2     no     70    70      yes     22:00   |     79     9
-2025-07-04     35.2     no     76    57       no        -    |     57     0
-2025-07-05     37.4     no     78    78      yes     19:24   |     90    12
-2025-07-06     40.9     no     82    82      yes     19:06   |    100    18
-2025-07-07     39.0    yes     87    87      yes     18:00   |    120    33
-```
-
-The columns left of the bar are what a planner sees. The last two are what only the simulation knows.
-
-Look at July 7. A hot Monday with a promotion, 87 cases on the shelf and 87 sold. The books say 87. Shoppers wanted 120. Look at the stock column too. It rises every day because the ordering rule follows recent sales, so the shelf is always a step behind the heat. And Friday's 57 is just noise. Demand in this simulation is jumpy from day to day, as it is in real life.
-
-### A first look
-
-**Stores and products differ a lot.** Cola is the biggest seller, at 51 cases per store per day on average. Water averages 39, sports drink 19, iced tea 17 and juice 14. The largest store sells about four times as much as the smallest.
-
-**Weather moves some products and not others.** Temperatures ran from 0.7°C to 41°C, with a mean of 18°C. The day-ahead forecast is off by about 1.5°C. Over the two years, 29 days were part of a heat wave.
-
-![Line chart of average cases sold by temperature band for five products. Water rises from about 22 cases under 10 degrees to about 80 over 35 degrees. Cola rises from 44 to 69. Juice is nearly flat at 13 to 16](images/part2-eda-temperature.png)
-
-Water sells 3.7 times as much on a day forecast above 35°C as on a day under 10°C. Juice sells 1.2 times as much. Keep in mind this is what sold, not what was wanted. There were only 19 days above 35°C, so that end of the chart is thin.
-
-**Promotions and summer arrive together.** Promotions ran on 16.5% of store-product-days. In summer it was 35.7%, in other months 10.0%. I built that in on purpose. When heat and promotions overlap, it is hard to say which one sold the extra cases. Part 4 is about that question.
-
-**Weekends run dry.** A product sold out in a store on 17.6% of days. On weekdays it was 12% to 14%. On Saturday it was 29% and on Sunday 30%.
-
-![Two charts. Left: share of days a product sold out in a store, 12 to 14 percent Monday to Friday and 29 and 30 percent on Saturday and Sunday. Right: histogram of the time of the last sale on sold-out days, rising from 14:00 to a peak near 19:00 and a spike at 22:00](images/part2-eda-sellouts.png)
-
-The ordering rule I gave the stores ignores the day of the week. It fills the shelf to 1.4 times the average of the last seven days, and the last seven days include five quiet weekdays.
-
-The right chart shows when the shelf ran out. The middle of the distribution is around 19:30, and 82% of sell-outs happened at 18:00 or later. The tall bar at the end is stores that ran out exactly at closing time, 1,849 of the 12,858 sold-out days. They lost 2.4% of what shoppers wanted, against 16.3% on days that ran out earlier. Remember this chart, because the last-sale time is the clue the third method uses.
-
-**How much is missing?** Only the simulation can tell us.
-
-![Bar chart of water wanted versus sold by temperature band. About 2 to 3 percent is missing in most bands, 4.4 percent at 30 to 35 degrees and 11.2 percent above 35 degrees](images/part2-eda-water-gap.png)
-
-For water, 2% to 3% of demand goes missing on ordinary days. Above 35°C it is 11.2%. That is what the models have to see through.
+Part 2 built the data and fixed the splits: fit, selection, test and five independent datasets. This part picks the model and builds it. Then it sets up the four treatments of a sold-out day that the experiment compares.
 
 ## Choosing the model
 
-Which model to use is a decision with criteria, not a default. Four candidates cover the usual ground. I settled on one of them first, on the first two criteria below, and then ran the comparison to check the call. The data splits are fixed before any model is scored.
+Which model to use is a decision with criteria, not a default. Four candidates cover the usual ground. I settled on one of them first, on the first two criteria below, and then ran the comparison to check the call. The data splits from Part 2 are fixed before any model is scored.
 
 ### The candidates
 
@@ -82,30 +31,9 @@ Which model to use is a decision with criteria, not a default. Four candidates c
 
 Two other families are common here, and I did not run either. Classical time-series models (ARIMA, exponential smoothing, Prophet) fit one series from its own history, and this problem has 100 series driven by weather and promotions. Neural networks (LSTMs, Temporal Fusion Transformers) usually need more history than the 731 days each series has.
 
-![Four panels with the same water data for one store: a straight line for linear regression, a rising curve for log-linear Poisson, and two staircases for random forest and gradient boosting that go flat after the hottest day used for fitting](images/part2-model-shapes.png)
+![Four panels with the same water data for one store: a straight line for linear regression, a rising curve for log-linear Poisson, and two staircases for random forest and gradient boosting that go flat after the hottest day used for fitting](images/part3-model-shapes.png)
 
 *Simulated data. One store, water, weekdays, no promotion, temperature as the only input. Each model is fit on days up to 28°C to show what it does past the data. The real runs fit on all training months, where the hottest day is 41°C.*
-
-### Defining the data sets
-
-Every split is in time order. Earlier months fit a model and later months score it, because a forecast never sees the future.
-
-![Timeline of the main dataset: a fit period of 14 months, a selection period of 3 months and a test period of 7 months, with the first two together labeled the training set. Below it, five independent datasets, each with 17 months of training and 7 of test](images/part2-data-splits.png)
-
-- **Fit set:** 1 January 2024 to 28 February 2025 (42,500 rows). Candidates learn from it while I choose between them.
-- **Selection set:** 1 March to 31 May 2025 (9,200 rows). I choose the family and tune its settings here. It has no other use.
-- **Training set:** the fit and selection sets together, 17 months (51,700 rows). The final model is refit on all of it.
-- **Test set:** 1 June to 31 December 2025 (21,400 rows). It includes a summer. It is scored after the choice is frozen, and it is never used to choose or tune anything.
-- **Independent validation sets:** five newly generated datasets, seeds 1 to 5. Each is a different random world with the same rules. Same code, same frozen choices, trained on the first 17 months and scored on the last 7, once each. Nothing was chosen or tuned on them.
-
-In the code, the whole protocol is three dates:
-
-```python
-FIT_END, SELECTION_END = pd.Timestamp("2025-02-28"), pd.Timestamp("2025-05-31")
-TEST_START = pd.Timestamp("2025-06-01")
-```
-
-Two limits apply. The selection months are spring, with no day at 33°C or above, so they cannot say how a model behaves in a heat wave. And only the simulation lets me score against true demand. A real team has sales and nothing else.
 
 ### The criteria
 
@@ -145,7 +73,7 @@ Two caveats belong next to that choice.
 - **It has a home advantage.** My simulator builds demand as store size times a weekend boost times a heat boost times a promotion boost, with gamma-Poisson noise. That is the shape the Poisson model assumes. Real demand has interactions that I did not simulate, such as a store that responds to heat more than the others, and on real data gradient boosting could match or beat it.
 - **The tuning was light.** Three settings each for forest and boosting is a small grid.
 
-Gradient boosting is the runner-up, and the first model I would try on real data. Part 3 scores all four frozen choices on the test set and the five independent datasets.
+Gradient boosting is the runner-up, and the first model I would try on real data. Part 4 scores all four frozen choices on the test set and the five independent datasets.
 
 ## How to model this
 
@@ -227,7 +155,7 @@ The score has two kinds of day in it. On a day that did not sell out, we saw the
 
 Four versions of the same model, different only in how training treats a sold-out day. Here is each one.
 
-![Three cards: treat sales as demand, treat a sold-out day as at least that much, and use the time of the last sale. The example shows 44 cases sold out at 2 pm, with about 44 percent of a day's sales by then, giving about 100 cases wanted](images/part2-three-treatments.png)
+![Three cards: treat sales as demand, treat a sold-out day as at least that much, and use the time of the last sale. The example shows 44 cases sold out at 2 pm, with about 44 percent of a day's sales by then, giving about 100 cases wanted](images/part3-three-treatments.png)
 
 **Sales as demand.** This is what most reports do. A day that sold 78 is a day with demand of 78. No sold-out days are flagged, so the score treats every day as seen in full.
 
@@ -237,51 +165,16 @@ Four versions of the same model, different only in how training treats a sold-ou
 
 ```python
 HOURS = np.arange(7, 23)  # stores open 07:00 to 22:00
-# Share of a normal day's demand that has arrived by each hour (44% by 14:00).
-SHARE_BY_HOUR = np.array([0.00, 0.03, 0.07, 0.12, 0.18, 0.26, 0.36, 0.44,
-                          0.50, 0.56, 0.64, 0.75, 0.85, 0.92, 0.97, 1.00])
-
-
-def demand_from_last_sale(cases, sold_out, last_sale_hour):
-    """Scale up a sold-out day: cases sold / share of the day that had passed."""
-    hour = np.nan_to_num(last_sale_hour, nan=22.0)  # days with no sell-out have no hour
-    share = np.interp(hour, HOURS, SHARE_BY_HOUR)
-    share = np.clip(share, 0.10, 1.0)  # a sell-out in the first hour says little; never divide by less than 10%
-    return np.where(sold_out, cases / share, cases)
-```
-
-**The reference.** I also train a model on the true demand. In real life nobody has that, but it shows the best any of these could do.
-
-Here are the four side by side. Each is a single call to `fit`.
-
-```python
-def fit_all_methods(rows, truth_rows, stores):
-    X = features(rows, stores)
-    cases = rows["sales"].to_numpy(float)
-    sold_out = rows["sold_out"].to_numpy(bool)
-    last_sale_hour = rows["sellout_hour"].to_numpy(float)
-    return {
-        # a) Sales as demand: what most reports do.
-        "sales as demand": fit(X, cases),
-        # b) Sold out means "at least": the sold-out days only set a floor.
-        "sold out = at least": fit(X, cases, sold_out),
-        # c) Time of the last sale: scale up the sold-out days, then treat it as demand.
-        "time of last sale": fit(X, demand_from_last_sale(cases, sold_out, last_sale_hour)),
-        # d) Reference: train on the true demand. Only possible in a simulation.
-        "true demand": fit(X, truth_rows["demand"].to_numpy(float)),
-    }
-```
 
 ## What I would not claim
 
-- The data and the stores are simulated.
 - I did not run XGBoost or LightGBM themselves (scikit-learn's gradient boosting stands in), nor neural networks or classical time-series models.
 - My simulator builds demand the way the Poisson model assumes, so the comparison favors it. The tuning grids for forest and boosting were small.
 - The Poisson assumption says day-to-day noise is milder than it is in my simulation. A model that allowed for spikier days might behave differently.
-- The four treatments of a sold-out day are scored in Part 3.
+- The four treatments of a sold-out day are scored in Part 4.
 
 ## Summary
 
-The data is simulated so that I can see what shoppers wanted on days the shelf was empty. The model is a store level multiplied by a weekend boost, a heat boost and a promotion boost, trained by finding the numbers that make the sales history most likely. The only thing I change is how a sold-out day is treated in training: as demand, as "at least", scaled up from the time of the last sale, or replaced by the truth as a reference.
+I compared four model families on six criteria, with the splits from Part 2, and chose the log-linear Poisson model. It is the only one that takes the "at least" treatment as it stands, it had the lowest error on the selection months, and its weights read as percentages. The comparison favors it, because my simulator is built the way it assumes, and gradient boosting is the first model I would try on real data. The model is a store level multiplied by a weekend boost, a heat boost and a promotion boost, trained by finding the numbers that make the sales history most likely. The only thing I change is how a sold-out day is treated in training: as demand, as "at least", scaled up from the time of the last sale, or replaced by the truth as a reference.
 
-Next, in Part 3: which of the four gets closest to the truth, and by how much.
+Next, in Part 4: which of the four gets closest to the truth, and by how much.

@@ -1,10 +1,10 @@
 # Forecasting what you never saw
 
-*Part 3 of 6. AI and agentic design patterns in the supply chain: forecasting when the data hides demand.*
+*Part 4 of 7. AI and agentic design patterns in the supply chain: forecasting when the data hides demand.*
 
 ## TL;DR
 
-- Part 2 set up four versions of a demand model. They differ only in how a sold-out day is treated in training. This part scores them.
+- Part 3 set up four versions of a demand model. They differ only in how a sold-out day is treated in training. This part scores them.
 - Treating sales as demand left my forecast about 4% too low overall, and 6.6% too low on weekends.
 - The shortfall is not a quirk of the Poisson model. Linear regression, random forest and gradient boosting, trained on sales, all ran 4% to 5% low too.
 - Using the time of the last sale brought the error down to the level of a model trained on the true demand. That is a result on simulated data with a clean timestamp, so I would not take it at face value yet.
@@ -13,7 +13,7 @@
 
 ## Where we are
 
-In Part 2 I built a simulated set of stores, a simple demand model, and four ways of training it:
+In Parts 2 and 3 I built a simulated set of stores, a simple demand model, and four ways of training it:
 
 1. **Sales as demand.**
 2. **Sold out means "at least".**
@@ -44,7 +44,7 @@ The heat effect came back well in every version, 4.4% to 4.5% per degree against
 
 Now the scores. I scored each model against the true expected demand, which I can do because I made the data up.
 
-![Bar chart of forecast versus true demand for each method on weekdays and weekends. Sales as demand is 2.7 percent low on weekdays and 6.6 percent low on weekends; the time-of-last-sale method is within half a percent](images/part3-bias.png)
+![Bar chart of forecast versus true demand for each method on weekdays and weekends. Sales as demand is 2.7 percent low on weekdays and 6.6 percent low on weekends; the time-of-last-sale method is within half a percent](images/part4-bias.png)
 
 Trained on raw sales, the forecast ran **4.0% below true demand**. On weekends it was 6.6% low. Treating a sold-out day as "at least" cut the gap roughly in half, to 2.0%. Using the time of the last sale left it at +0.2%.
 
@@ -56,7 +56,7 @@ I repeated the whole experiment on the five independent validation sets from Par
 
 ## Is it the model, or the data?
 
-A fair objection is that the 4% shortfall is a quirk of the Poisson model. So I took the four candidates from Part 2 with their frozen settings, trained each on sales and on true demand, and scored them on the test months and on the five independent datasets.
+A fair objection is that the 4% shortfall is a quirk of the Poisson model. So I took the four candidates from Part 3 with their frozen settings, trained each on sales and on true demand, and scored them on the test months and on the five independent datasets.
 
 ```
 Bias against true demand, test months
@@ -90,7 +90,7 @@ I would read the gap between Poisson and boosting with care. The simulator build
 
 The usual way to check a forecast is to compare it with what sold. I did that too.
 
-![Two dot plots of the same four methods. Scored against what really happened, error falls from 5.3 percent to 3.5 percent. Scored against recorded sales, error rises slightly from 19.4 percent to 19.8 percent](images/part3-two-ways-to-score.png)
+![Two dot plots of the same four methods. Scored against what really happened, error falls from 5.3 percent to 3.5 percent. Scored against recorded sales, error rises slightly from 19.4 percent to 19.8 percent](images/part4-two-ways-to-score.png)
 
 Against the truth, error fell from 5.3% to 3.5% as the methods improved. Against recorded sales, it went the other way, from 19.4% to 19.8%. The model trained on raw sales looked best because it was trained to match raw sales. The gap was small, 0.3 to 0.5 points, but in all five datasets the true-demand model scored worse than the model that treated sales as demand.
 
@@ -140,4 +140,4 @@ The estimate came out at r = 21.6. The simulation uses 25, so the planner-visibl
 
 Sales are a poor stand-in for demand. Training on them left my forecast about 4% low overall and 6.6% low on weekends. Treating a sold-out day as "at least that much" helped, and using the time of the last sale helped more, though that result rests on assumptions I made. The shortfall comes from the data: four different model families trained on sales all ran low, and all four were close to right when trained on true demand. Checking forecasts against sales history cannot reveal the problem, and slightly favors the wrong model. The forecast also needs a range, and the costs of a lost sale and a leftover case say how much of it to cover.
 
-Next, in Part 4: turn the forecast into an order, replay seven months on a digital twin of the shelf, and see where the saving comes from.
+Next, in Part 5: turn the forecast into an order, replay seven months on a digital twin of the shelf, and see where the saving comes from.

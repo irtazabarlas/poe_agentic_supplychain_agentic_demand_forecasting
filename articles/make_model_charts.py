@@ -1,10 +1,10 @@
-"""Two charts for the model-choice section of Part 2.
+"""Two charts: one for Part 3 (model families) and one for Part 2 (data splits).
 
-1. part2-model-shapes.png: what each candidate does with the same water data (one store, weekdays,
+1. part3-model-shapes.png: what each candidate does with the same water data (one store, weekdays,
    no promotion, temperature only). Fit on days up to 28C, to show what happens beyond the data.
 2. part2-data-splits.png: the fit, selection, test and independent datasets on a timeline.
 
-Run from the cold-shelf folder: python3 -W ignore articles/make_part2_models.py
+Run from the cold-shelf folder: python3 -W ignore articles/make_model_charts.py
 """
 import sys
 from pathlib import Path
@@ -70,7 +70,7 @@ def shapes():
     fig.suptitle("Same data, four models: one store, water, weekdays, no promotion, fit on days up to 28°C",
                  x=0.01, ha="left", fontsize=14, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.96))
-    fig.savefig(OUT / "part2-model-shapes.png", dpi=150)
+    fig.savefig(OUT / "part3-model-shapes.png", dpi=150)
     plt.close(fig)
 
 

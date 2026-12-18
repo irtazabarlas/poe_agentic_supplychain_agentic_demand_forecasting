@@ -1,4 +1,4 @@
-"""Tests for the desk, the gate and the orchestrator loop (Part 5).
+"""Tests for the desk, the gate and the orchestrator loop (Part 6).
 
 The model here is a script, so these tests are fast and exact. They show the rules hold
 whatever a model says. They do not show what a real model will choose to do: see run_agent.py.

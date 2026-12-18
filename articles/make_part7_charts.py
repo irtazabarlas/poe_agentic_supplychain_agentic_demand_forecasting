@@ -1,6 +1,6 @@
-"""Chart for Part 6, drawn from results/part6_holdout_draws.csv and part6_before_after.csv.
+"""Chart for Part 7, drawn from results/part7_holdout_draws.csv and part7_before_after.csv.
 
-Run from the cold-shelf folder: python3 articles/make_part6_charts.py
+Run from the cold-shelf folder: python3 articles/make_part7_charts.py
 """
 from pathlib import Path
 
@@ -13,8 +13,8 @@ import pandas as pd
 ROOT = Path(__file__).parent.parent
 OUT = Path(__file__).parent / "images"
 NAVY, ORANGE, GREY = "#1F4E79", "#C2410C", "#9AA5B1"
-draws = pd.read_csv(ROOT / "results" / "part6_holdout_draws.csv") * 100
-ba = pd.read_csv(ROOT / "results" / "part6_before_after.csv")
+draws = pd.read_csv(ROOT / "results" / "part7_holdout_draws.csv") * 100
+ba = pd.read_csv(ROOT / "results" / "part7_before_after.csv")
 truth = ba["truth_all_stores"].iloc[0] * 100
 
 fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4.8), dpi=160, gridspec_kw={"width_ratios": [1, 1.05]})
@@ -47,4 +47,4 @@ right.set_xlabel("Saving (%)")
 right.legend(frameon=False, loc="upper left", fontsize=9)
 right.spines[["top", "right"]].set_visible(False)
 fig.tight_layout()
-fig.savefig(OUT / "part6-holdout-vs-before-after.png")
+fig.savefig(OUT / "part7-holdout-vs-before-after.png")

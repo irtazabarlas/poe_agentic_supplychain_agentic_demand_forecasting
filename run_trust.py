@@ -1,4 +1,4 @@
-"""Part 6: can we trust it? Two questions, answered with the digital twin.
+"""Part 7: can we trust it? Two questions, answered with the digital twin.
 
 1. The gate. Run the plan check on every night of the test period, for three kinds of plan.
    Does it let the good plans through, stop the thin ones, and do the checked numbers
@@ -7,7 +7,7 @@
    A randomized store holdout against a before/after comparison, and which one gets the
    twin's own answer right.
 
-Run: python3 -W ignore run_trust.py     Writes results/part6_gate_audit.csv, part6_impact.txt
+Run: python3 -W ignore run_trust.py     Writes results/part7_gate_audit.csv, part7_impact.txt
 """
 from pathlib import Path
 
@@ -111,7 +111,7 @@ def main():
     ctx = prepare(observed, truth)
     out = ROOT / "results"
     audit = gate_audit(ctx)
-    audit.round(4).to_csv(out / "part6_gate_audit.csv", index=False)
+    audit.round(4).to_csv(out / "part7_gate_audit.csv", index=False)
     lines = [f"gate audit over {audit['day'].nunique()} nights x 100 store-products"]
     for name, g in audit.groupby("plan", sort=False):
         acc, sent = g[g["verdict"] == "accept"], g[g["verdict"] != "accept"]
@@ -134,11 +134,11 @@ def main():
         lines.append(f"  nights where realized fill was under 95%: {(g['realized_fill'] < 0.95).sum()} "
                      f"({((g['realized_fill'] < 0.95) & (g['verdict'] == 'accept')).sum()} of them accepted)")
     text, ba, draws, truth_effect = impact(ctx, np.random.default_rng(0))
-    pd.DataFrame(draws).round(5).to_csv(out / "part6_holdout_draws.csv", index=False)
-    ba.round(5).assign(truth_all_stores=round(truth_effect, 5)).to_csv(out / "part6_before_after.csv", index=False)
+    pd.DataFrame(draws).round(5).to_csv(out / "part7_holdout_draws.csv", index=False)
+    ba.round(5).assign(truth_all_stores=round(truth_effect, 5)).to_csv(out / "part7_before_after.csv", index=False)
     report = "\n".join(lines) + "\n\n" + text
     print(report)
-    (out / "part6_trust.txt").write_text(report)
+    (out / "part7_trust.txt").write_text(report)
 
 
 if __name__ == "__main__":

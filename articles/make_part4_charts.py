@@ -1,6 +1,7 @@
-"""Charts for Part 4, drawn from results/part4_policies.csv.
+"""Charts for Part 4, drawn from results/part4_scores.csv.
 
-Run from the cold-shelf folder: python3 articles/make_part4_charts.py
+Run from the cold-shelf folder after run_comparison.py:
+    python3 articles/make_part4_charts.py
 """
 from pathlib import Path
 
@@ -11,52 +12,69 @@ import pandas as pd
 
 ROOT = Path(__file__).parent.parent
 OUT = Path(__file__).parent / "images"
-table = pd.read_csv(ROOT / "results" / "part4_policies.csv", index_col=0)
+OUT.mkdir(exist_ok=True)
+scores = pd.read_csv(ROOT / "results" / "part4_scores.csv")
 
-ORDER = ["Today's rule", "Today's rule, buffer re-tuned", "A: average, raw sales",
-         "B: average, corrected", "C: cost-based range"]
-LABELS = ["Today's rule", "Today's rule,\nbuffer re-tuned", "A: average\nof raw sales",
-          "B: average,\ncorrected", "C: cost-based\nrange"]
-NAVY, ORANGE, GREY = "#1F4E79", "#C2410C", "#9AA5B1"
-table = table.loc[ORDER]
+LABELS = {
+    "sales": "Sales as demand",
+    "censored": "Sold out means\n“at least”",
+    "lasttime": "Time of\nlast sale",
+    "oracle": "True demand\n(not available)",
+}
+COLORS = {"sales": "#C2410C", "censored": "#5B8DB8", "lasttime": "#1F4E79", "oracle": "#8A8A8A"}
+order = list(LABELS)
 
-# Chart 1: what each policy costs, split into lost sales and carrying cost
-fig, ax = plt.subplots(figsize=(10, 5.2), dpi=160)
-x = range(len(ORDER))
-ax.bar(x, table["lost_sales_cost"] / 1000, color=ORANGE, label="Lost sales ($6 a case)", width=0.62)
-ax.bar(x, table["carrying_cost"] / 1000, bottom=table["lost_sales_cost"] / 1000, color=NAVY,
-       label="Cases left on the shelf at close ($0.50 a night)", width=0.62)
-for i, total in enumerate(table["total_cost"] / 1000):
-    ax.text(i, total + 5, f"${total:,.0f}k", ha="center", fontsize=11, fontweight="bold")
-ax.set_xticks(list(x))
-ax.set_xticklabels(LABELS, fontsize=10)
-ax.set_ylabel("Cost over June to December 2025 ($ thousands)")
-ax.set_ylim(0, 335)
-ax.legend(frameon=False, loc="upper right")
+
+def pick(days, column):
+    rows = scores[scores["days"] == days].set_index("method")
+    return rows.loc[order, column]
+
+
+# Chart 1: how far below the truth the forecast sits, weekdays and weekends
+fig, ax = plt.subplots(figsize=(10, 5), dpi=160)
+width = 0.38
+for offset, days, shade in ((-width / 2, "weekdays", 0.55), (width / 2, "weekends", 1.0)):
+    values = pick(days, "bias_vs_true_pct")
+    bars = ax.bar([i + offset for i in range(len(order))], values, width,
+                  color=[COLORS[m] for m in order], alpha=shade,
+                  label=f"{days.capitalize()}")
+    for bar, value in zip(bars, values):
+        ax.text(bar.get_x() + bar.get_width() / 2, value + (-0.35 if value < 0 else 0.15),
+                f"{value:+.1f}%", ha="center", va="top" if value < 0 else "bottom", fontsize=10)
+ax.axhline(0, color="#444444", lw=1)
+ax.set_xticks(range(len(order)))
+ax.set_xticklabels([LABELS[m] for m in order])
+ax.set_ylim(-8, 1.5)
+ax.set_ylabel("Forecast vs true demand")
+ax.yaxis.set_major_formatter(lambda v, _: "0%" if v == 0 else f"{v:+.0f}%")
 ax.spines[["top", "right"]].set_visible(False)
+handles = [plt.Rectangle((0, 0), 1, 1, color="#444444", alpha=a) for a in (0.55, 1.0)]
+ax.legend(handles, ["Weekdays (lighter)", "Weekends (darker)"], frameon=False, loc="lower right")
 fig.tight_layout()
-fig.savefig(OUT / "part4-policy-cost.png")
+fig.savefig(OUT / "part4-bias.png")
 plt.close(fig)
 
-# Chart 2: how much each step saved
-cost = table["total_cost"]
-steps = [
-    ("Re-tune the buffer on\ntoday's rule", cost[ORDER[0]] - cost[ORDER[1]], GREY),
-    ("Use weather, weekday and\npromotion in the forecast", cost[ORDER[1]] - cost[ORDER[2]], NAVY),
-    ("Correct for\nsold-out days", cost[ORDER[2]] - cost[ORDER[3]], NAVY),
-    ("Order from the forecast's\nrange, set by cost", cost[ORDER[3]] - cost[ORDER[4]], NAVY),
-]
-fig, ax = plt.subplots(figsize=(10, 4.6), dpi=160)
-names = [s[0] for s in steps][::-1]
-values = [s[1] / 1000 for s in steps][::-1]
-colors = [s[2] for s in steps][::-1]
-bars = ax.barh(names, values, color=colors, height=0.6)
-for bar, value in zip(bars, values):
-    ax.text(value + 1, bar.get_y() + bar.get_height() / 2, f"${value:,.1f}k", va="center", fontsize=11)
-ax.set_xlabel("Cost saved by each step ($ thousands, June to December 2025)")
-ax.set_xlim(0, 80)
-ax.spines[["top", "right"]].set_visible(False)
+# Chart 2: the same four models, scored two ways
+fig, (left, right) = plt.subplots(1, 2, figsize=(10, 4.6), dpi=160)
+for ax, column, title, ylim, ticks in (
+    (left, "error_vs_true_pct", "Scored against what really happened", (0, 6.5), [0, 1, 2, 3, 4, 5, 6]),
+    (right, "error_vs_sales_pct", "Scored against recorded sales", (18.5, 20.5), [18.5, 19, 19.5, 20, 20.5]),
+):
+    values = pick("all days", column)
+    xs = range(len(order))
+    ax.plot(xs, values, color="#999999", lw=1, zorder=1)
+    ax.scatter(xs, values, s=140, color=[COLORS[m] for m in order], zorder=2)
+    for x, value in zip(xs, values):
+        ax.text(x + 0.12, value + (ylim[1] - ylim[0]) * 0.05, f"{value:.1f}%", ha="center", fontsize=10)
+    ax.set_xticks(list(xs))
+    ax.set_xticklabels([LABELS[m] for m in order], fontsize=8)
+    ax.set_ylim(*ylim)
+    ax.set_yticks(ticks)
+    ax.yaxis.set_major_formatter(lambda v, _: f"{v:g}%")
+    ax.set_title(title, fontsize=11)
+    ax.spines[["top", "right"]].set_visible(False)
+left.set_ylabel("Average forecast error")
+right.annotate("Axis starts at 18.5%", xy=(0.02, 0.03), xycoords="axes fraction", fontsize=8, color="#666666")
 fig.tight_layout()
-fig.savefig(OUT / "part4-savings-by-step.png")
+fig.savefig(OUT / "part4-two-ways-to-score.png")
 print("wrote", sorted(p.name for p in OUT.glob("part4-*.png")))
-print({s[0].replace(chr(10), " "): round(s[1]) for s in steps})

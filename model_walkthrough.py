@@ -1,4 +1,4 @@
-"""The demand model from Part 2, in one short file.
+"""The demand model from Part 3, in one short file.
 
 This is the same model as forecast.py, written to be read. The repo version adds
 an exact gradient so it trains faster. Run it to see the weekend effect for water

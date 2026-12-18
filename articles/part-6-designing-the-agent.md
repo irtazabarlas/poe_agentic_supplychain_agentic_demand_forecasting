@@ -1,6 +1,6 @@
 # Designing the agent
 
-*Part 5 of 6. AI and agentic design patterns in the supply chain: the options, the choice, the architecture and the rules that live in code.*
+*Part 6 of 7. AI and agentic design patterns in the supply chain: the options, the choice, the architecture and the rules that live in code.*
 
 ## TL;DR
 
@@ -9,11 +9,11 @@
 - In the final design, a language model calls eight tools. Ordinary code does every number, and a gate refuses to send a plan unless that exact plan passed its check.
 - The rules that matter are written twice: in the prompt, which a model can ignore, and in code, which it cannot. Only the code counts.
 - I tested the rules without any model: twelve tests, a scripted model that lies, and the removal of five gate conditions one at a time. All five removals were caught.
-- No real model is connected in this part. Part 6 does that.
+- No real model is connected in this part. Part 7 does that.
 
 ## Where we are
 
-Parts 3 and 4 built the workers: a forecast with a range, a rule that turns it into an order, a digital twin, and a check. This part decides how an agent should use them, and builds the code around the model.
+Parts 4 and 5 built the workers: a forecast with a range, a rule that turns it into an order, a digital twin, and a check. This part decides how an agent should use them, and builds the code around the model.
 
 The first half is design reasoning. The second half is code and tests. I keep them apart on purpose.
 
@@ -43,7 +43,7 @@ Look at that list. The first three are arithmetic. They have right answers, and 
 
 **Peer agents.** Agents for the stores, the depot and the plant negotiate with each other in conversation. This looks like the real organization. The numbers end up settled in talk, which is the one place I do not want them settled.
 
-![Five cards: one agent with tools, fixed workflow, router and specialists, orchestrator and workers, peer agents, each with a short description and a verdict](images/part5-five-options.png)
+![Five cards: one agent with tools, fixed workflow, router and specialists, orchestrator and workers, peer agents, each with a short description and a verdict](images/part6-five-options.png)
 
 ### Three tests
 
@@ -79,7 +79,7 @@ The reasons:
 
 I choose an orchestrator with workers, with a gate in code.
 
-![Five boxes in a row: the planner asks, the orchestrator splits the request, the workers do the work, a gate checks, and the planner decides. The orchestrator is a language model, the workers and gate are ordinary code, and the planner is a person](images/part5-chosen-design.png)
+![Five boxes in a row: the planner asks, the orchestrator splits the request, the workers do the work, a gate checks, and the planner decides. The orchestrator is a language model, the workers and gate are ordinary code, and the planner is a person](images/part6-chosen-design.png)
 
 Here is what the choice costs.
 
@@ -89,19 +89,19 @@ Here is what the choice costs.
 
 That last point is what would change my mind. The case for an orchestrator rests on the third test. If planners turn out to ask for the same thing every day, the third test goes away and a fixed workflow wins.
 
-I also have not measured any of this. The tests are my reading of the problem. In Part 6 I connect a model and see whether the design holds.
+I also have not measured any of this. The tests are my reading of the problem. In Part 7 I connect a model and see whether the design holds.
 
 ## The architecture I built
 
-![The planner sends a request to the orchestrator, a language model. Below it, the desk: eight tools the model may call, workers behind the tools (forecast model with a range, order rule, digital twin check), a gate, and override memory. The planner approves or overrides at the end](images/part5-architecture.png)
+![The planner sends a request to the orchestrator, a language model. Below it, the desk: eight tools the model may call, workers behind the tools (forecast model with a range, order rule, digital twin check), a gate, and override memory. The planner approves or overrides at the end](images/part6-architecture.png)
 
-The planner talks to a language model, the orchestrator. The model's only way to act is to call one of eight tools on the desk. Behind the tools are the workers from Parts 3 and 4: the forecast model with its range, the rule that turns a forecast into order-up-to levels, and the twin check. The gate sits between the check and the planner. The override memory holds past overrides and their reasons. The model can read it, but only as advice.
+The planner talks to a language model, the orchestrator. The model's only way to act is to call one of eight tools on the desk. Behind the tools are the workers from Parts 4 and 5: the forecast model with its range, the rule that turns a forecast into order-up-to levels, and the twin check. The gate sits between the check and the planner. The override memory holds past overrides and their reasons. The model can read it, but only as advice.
 
 The line that matters is the one around the desk. Everything inside it is ordinary code that I can test. The model can call the tools, and it cannot change what they do.
 
 ## A typical request
 
-![A sequence diagram with six columns: planner, orchestrator, forecast and plan tools, twin check, gate, override memory. Ten numbered arrows from the planner's request through get_forecast, make_plan, check_plan and submit_for_approval to the planner's approval and the memory](images/part5-sequence.png)
+![A sequence diagram with six columns: planner, orchestrator, forecast and plan tools, twin check, gate, override memory. Ten numbered arrows from the planner's request through get_forecast, make_plan, check_plan and submit_for_approval to the planner's approval and the memory](images/part6-sequence.png)
 
 Take the nightly request, "Make tomorrow's plan."
 
@@ -118,7 +118,7 @@ The model makes the calls in steps 2 to 8. The gate in step 9 does not depend on
 
 The agent should not do the arithmetic. It should call a tool and explain the answer. Each worker is wrapped as a tool with one question in and one answer out.
 
-![Four boxes: the planner asks a question, the agent makes a tool call, the tool answers with the number and caveats, and the agent explains the number and its limits](images/part5-agent-and-tool.png)
+![Four boxes: the planner asks a question, the agent makes a tool call, the tool answers with the number and caveats, and the agent explains the number and its limits](images/part6-agent-and-tool.png)
 
 Here is the real reply of the forecast tool in `forecast.py` for water at store 7 on Saturday, July 5, 2025, a heat-wave day with a forecast of 37.4°C. That store started with 78 cases and sold out in the evening.
 
@@ -144,7 +144,7 @@ I designed the answer around what an agent needs:
 - **Context comes with the number.** Which method, how fresh the training data is, and how much of it was sold-out days.
 - **Limits are stated.** The caveats are part of the answer, so an agent can pass them on instead of sounding more certain than it should.
 
-One caveat says "no range yet." That is true of this single-question tool, which returns an expected value for one store-product-day. The desk's `get_forecast` works on the whole night, and the range from Part 3 is applied when `make_plan` sets the order levels.
+One caveat says "no range yet." That is true of this single-question tool, which returns an expected value for one store-product-day. The desk's `get_forecast` works on the whole night, and the range from Part 4 is applied when `make_plan` sets the order levels.
 
 The next section puts eight tools like this one behind the model.
 
@@ -169,7 +169,7 @@ The model replies with one JSON object per turn: either a tool call or a final m
 
 A prompt can say "always check the plan before sending it." A model can ignore that, and sometimes will. So I wrote each rule twice: once in the prompt, so a well-behaved model does the right thing the first time, and once in the desk, so a badly behaved one cannot do the wrong thing.
 
-![Two cards. Asked in the prompt: check the plan, stay inside the bounds, quote only numbers from a tool, say plainly what happened. Enforced in code: no tool takes a quantity, submit is refused unless this exact plan passed its check, an adjustment waits for a person, multipliers and service levels have fixed bounds, the outcome shown comes from the desk](images/part5-prompt-vs-code.png)
+![Two cards. Asked in the prompt: check the plan, stay inside the bounds, quote only numbers from a tool, say plainly what happened. Enforced in code: no tool takes a quantity, submit is refused unless this exact plan passed its check, an adjustment waits for a person, multipliers and service levels have fixed bounds, the outcome shown comes from the desk](images/part6-prompt-vs-code.png)
 
 The gate is the clearest example. Here is the code, as it ran:
 
@@ -228,7 +228,7 @@ A test suite that passes on its first run proves little until it has failed on p
 
 ## What I would not claim
 
-- The three tests, and the choice of architecture, are my judgment. Part 6 runs a real model on seven requests. That does not settle whether the orchestrator earns its extra cost over a fixed workflow.
+- The three tests, and the choice of architecture, are my judgment. Part 7 runs a real model on seven requests. That does not settle whether the orchestrator earns its extra cost over a fixed workflow.
 - The five removals show that each of five rules has a test that depends on it. They do not show the tests are complete.
 - The check on the model's closing message is crude. It catches a number that appeared from nowhere, not a number used wrongly.
 - The model's reply is parsed leniently. I did not test it against an adversary who writes the tool results.
@@ -240,4 +240,4 @@ I compared five ways to build the agent side of a supply chain system and chose 
 
 Then I built the code around the model: eight tools, a gate that checks the record instead of the model's word, adjustments that wait for a person, and an outcome that the desk reports itself. Twelve tests cover the rules, and removing any of five gate conditions made a test fail.
 
-Next, in Part 6: connect a real model, run seven requests three times each, audit the gate, and ask whether any of it saved money in a way I would believe.
+Next, in Part 7: connect a real model, run seven requests three times each, audit the gate, and ask whether any of it saved money in a way I would believe.

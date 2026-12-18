@@ -1,6 +1,6 @@
 # Sold out is not the same as demand
 
-*Part 1 of 6. AI and agentic design patterns in the supply chain, starting with the problem.*
+*Part 1 of 7. AI and agentic design patterns in the supply chain, starting with the problem.*
 
 ## TL;DR
 
@@ -8,7 +8,7 @@
 - The problem: how many drinks to send to each store when the weather and promotions keep changing demand.
 - Sales data misleads. A sold-out shelf records what was stocked, not what people wanted.
 - A better forecast is only half the job. The order also depends on what each mistake costs.
-- The data is simulated and labeled that way. Agents arrive in Part 5, once the forecast, the costs and the simulator they depend on are in place.
+- The data is simulated and labeled that way. Agents arrive in Part 6, once the forecast, the costs and the simulator they depend on are in place.
 
 ## What this series covers
 
@@ -84,11 +84,12 @@ I start at the decision and work backwards.
 
 The arithmetic belongs in ordinary models and optimizers. Agents earn their place around them: gathering context, reading a planner's note, running a scenario, explaining a recommendation and asking for approval. The rest of the series builds that split and tests it.
 
-- **Part 2:** the simulated data and a simple demand model, and four ways of training it.
-- **Part 3:** estimating demand when the shelf was empty, and giving the forecast a range.
-- **Part 4:** turning a forecast into an order, and testing it on a digital twin of the shelf.
-- **Part 5:** designing the agent: five architectures, how to choose between them, and the rules that must live in code. Patterns: one lead agent handing work to specialist tools, and a check no one can skip.
-- **Part 6:** connecting a language model as the lead agent, then proving it worked. Patterns: human approval, guardrails and remembering past overrides.
+- **Part 2:** the simulated data, and how it is split into fit, selection, test and independent sets.
+- **Part 3:** choosing a model family against stated criteria, and building the one I chose.
+- **Part 4:** estimating demand when the shelf was empty, and giving the forecast a range.
+- **Part 5:** turning a forecast into an order, and testing it on a digital twin of the shelf.
+- **Part 6:** designing the agent: five architectures, how to choose between them, and the rules that must live in code. Patterns: one lead agent handing work to specialist tools, and a check no one can skip.
+- **Part 7:** connecting a language model as the lead agent, then proving it worked. Patterns: human approval, guardrails and remembering past overrides.
 
 ## Summary
 

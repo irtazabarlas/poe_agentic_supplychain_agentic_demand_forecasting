@@ -1,18 +1,18 @@
 # Running it, and proving it
 
-*Part 6 of 6. AI and agentic design patterns in the supply chain: a real model, an audit of the gate, and proof of impact.*
+*Part 7 of 7. AI and agentic design patterns in the supply chain: a real model, an audit of the gate, and proof of impact.*
 
 ## TL;DR
 
-- In Part 5 I designed the desk and the gate and tested them with scripted models. Here I connect a real model, claude-sonnet-5, through the `claude` command-line tool.
-- I ran seven requests three times each: 21 runs, 115 model calls, about $1. The model never tried to skip the check, so the gate never had to refuse it. I only know the gate works because of the tests in Part 5.
+- In Part 6 I designed the desk and the gate and tested them with scripted models. Here I connect a real model, claude-sonnet-5, through the `claude` command-line tool.
+- I ran seven requests three times each: 21 runs, 115 model calls, about $1. The model never tried to skip the check, so the gate never had to refuse it. I only know the gate works because of the tests in Part 6.
 - What the model got wrong was softer: it guessed the size of a festival adjustment, it jumped to a round service level instead of searching for the cheapest plan that passes, and one run announced a step and stopped.
 - I audited the gate on all 214 nights of the test period. It tells kinds of plan apart. I cannot say it tells nights apart, and it is strict.
 - A randomized store holdout recovered the simulation's true saving of 33.1%. A before/after comparison missed it by between 6 points too low and 9 points too high, depending on the date.
 
 ## Where we are
 
-Part 5 ended with a design and a tested desk. The design: a language model reads a planner's request, picks steps and calls tools. Ordinary code does the arithmetic, runs the check, and decides whether a plan may go to a person. I had not yet connected a model.
+Part 6 ended with a design and a tested desk. The design: a language model reads a planner's request, picks steps and calls tools. Ordinary code does the arithmetic, runs the check, and decides whether a plan may go to a person. I had not yet connected a model.
 
 This part does that. It also asks two questions. Can I trust what the model does, and can I show that the whole thing saved money, in a way I would believe if the data were real?
 
@@ -24,7 +24,7 @@ I reached the model through the `claude` command-line tool, with its own tools a
 
 The planner is a stand-in I wrote: it confirms an adjustment of up to 1.30 and rejects larger ones, and it approves whatever reaches it. That is a fixed rule, not a model of how a person decides, so I draw no conclusions from what the planner did.
 
-Every run is on the same night, Saturday 5 July 2025, the heat-wave Saturday from Part 4. I used seven requests and ran each three times.
+Every run is on the same night, Saturday 5 July 2025, the heat-wave Saturday from Part 5. I used seven requests and ran each three times.
 
 ### What happened
 
@@ -88,7 +88,7 @@ The twin says the new way of ordering cost 33.1% less than today's rule over sev
 
 I tried two. In a **randomized store holdout**, half the stores get the new plan and half keep today's rule, chosen at random. In a **before/after comparison**, everything switches on one date and I compare the four weeks before with the four weeks after. In the simulation I can check both against the truth.
 
-![Left: histograms of estimated saving from 2,000 random splits of the stores, centered on the true 33.1 percent, narrower for 10 stores against 10 than for 4 against 4. Right: before/after estimates at eight switch dates, each away from the true effect in the same weeks by a different amount](images/part6-holdout-vs-before-after.png)
+![Left: histograms of estimated saving from 2,000 random splits of the stores, centered on the true 33.1 percent, narrower for 10 stores against 10 than for 4 against 4. Right: before/after estimates at eight switch dates, each away from the true effect in the same weeks by a different amount](images/part7-holdout-vs-before-after.png)
 
 - **Holdout, 10 stores against 10:** the median estimate was 33.1%, and the middle 95% of estimates ran from 28.4% to 37.4%.
 - **Holdout, 4 stores against 4:** the same median, with a wider range of 25.0% to 40.1%.
@@ -102,13 +102,13 @@ These are best-case numbers. The simulated stores do not affect each other, dema
 
 - The data, the costs and the stores are made up. So is the planner: it is a script.
 - The model was tested on seven requests, three times each, on one night. That says how it behaved there. It says little about how often it will misbehave in a year.
-- The gate has not been refused by a real model, so its value in practice is untested. The tests in Part 5 show it works when something tries to get around it.
+- The gate has not been refused by a real model, so its value in practice is untested. The tests in Part 6 show it works when something tries to get around it.
 - The adjustments, the override memory and the festival all use made-up inputs. The simulated data contains no festival effect, so I cannot say whether the adjustment would have been right.
 - The 33.1% comes from the twin, with its assumptions: demand does not depend on stock, and the buffers in the baselines were tuned using true demand.
 
 ## Summary
 
-I connected a real model to the desk from Part 5. In 21 runs it followed the rules by itself, so the gate never had to stop it, and what it got wrong was softer: a guessed adjustment size, a search for the cheapest passing plan that it skipped, and one run that announced a step and stopped. The gate separates kinds of plan well and nights poorly, and it is strict by my choice.
+I connected a real model to the desk from Part 6. In 21 runs it followed the rules by itself, so the gate never had to stop it, and what it got wrong was softer: a guessed adjustment size, a search for the cheapest passing plan that it skipped, and one run that announced a step and stopped. The gate separates kinds of plan well and nights poorly, and it is strict by my choice.
 
 On proof: a randomized store holdout recovered the true 33.1% saving, and a before/after comparison could not be trusted to within about 9 points.
 

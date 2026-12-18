@@ -1,4 +1,4 @@
-"""The planning desk: tools an orchestrating model may call, and the gate (Part 5).
+"""The planning desk: tools an orchestrating model may call, and the gate (Part 6).
 
 Everything here is ordinary code. A language model can ask for these tools by name,
 but it cannot change what they do. The rules that matter are enforced here, not

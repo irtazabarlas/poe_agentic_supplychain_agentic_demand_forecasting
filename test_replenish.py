@@ -1,4 +1,4 @@
-"""Checks for the ordering policies and the digital twin (Part 4). Run: python3 -W ignore -m pytest -q"""
+"""Checks for the ordering policies and the digital twin (Part 5). Run: python3 -W ignore -m pytest -q"""
 import numpy as np
 import pandas as pd
 import pytest

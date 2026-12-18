@@ -14,7 +14,7 @@ All candidates get the same inputs (store, weekend, forecast temperature, promot
 fit once per product. Each is trained twice: on sales (what a team has) and on true demand
 (possible only in a simulation; shows what the family can do without the sold-out problem).
 
-Writes results/part2_*.csv. Run: python3 -W ignore compare_models.py
+Writes results/part3_*.csv. Run: python3 -W ignore compare_models.py
 """
 import time
 from pathlib import Path
@@ -109,7 +109,7 @@ def main():
             if best is None or s["error_vs_sales_pct"] < best[0]:
                 best = (s["error_vs_sales_pct"], params)
         chosen[family] = best[1]
-    pd.DataFrame(grid_rows).to_csv(out / "part2_tuning.csv", index=False)
+    pd.DataFrame(grid_rows).to_csv(out / "part3_tuning.csv", index=False)
     print("chosen settings:", chosen)
 
     rows = []
@@ -122,7 +122,7 @@ def main():
     rows.append({**score(recent7(observed, selection).reindex(observed.index), observed, truth, selection, NAMES["recent7"]),
                  "trained_on": "sales", "seconds": 0.0})
     selection_table = pd.DataFrame(rows)
-    selection_table.to_csv(out / "part2_selection.csv", index=False)
+    selection_table.to_csv(out / "part3_selection.csv", index=False)
 
     # --- 2. Test: refit the frozen choices on all 17 training months, score once.
     rows = []
@@ -132,7 +132,7 @@ def main():
             rows.append({**score(pred, observed, truth, test, NAMES[family]), "trained_on": treatment})
     rows.append({**score(recent7(observed, test).reindex(observed.index), observed, truth, test, NAMES["recent7"]),
                  "trained_on": "sales"})
-    pd.DataFrame(rows).to_csv(out / "part2_test.csv", index=False)
+    pd.DataFrame(rows).to_csv(out / "part3_test.csv", index=False)
 
     # --- 3. Independent validation: five new datasets, frozen choices, run once.
     rows = []
@@ -144,13 +144,13 @@ def main():
             for treatment in ("sales", "oracle"):
                 pred = predict_all(family, chosen[family], treatment, obs, tru, tr, te)
                 rows.append({"seed": seed, **score(pred, obs, tru, te, NAMES[family]), "trained_on": treatment})
-    pd.DataFrame(rows).to_csv(out / "part2_independent.csv", index=False)
+    pd.DataFrame(rows).to_csv(out / "part3_independent.csv", index=False)
 
     pd.options.display.float_format = "{:.1f}".format
     for name in ("selection", "test"):
         print(f"\n{name}")
-        print(pd.read_csv(out / f"part2_{name}.csv").to_string(index=False))
-    ind = pd.read_csv(out / "part2_independent.csv")
+        print(pd.read_csv(out / f"part3_{name}.csv").to_string(index=False))
+    ind = pd.read_csv(out / "part3_independent.csv")
     print("\nindependent datasets: bias vs true demand, min to max over 5 seeds")
     print(ind.groupby(["model", "trained_on"], sort=False)["bias_vs_true_pct"].agg(["min", "max"]).to_string())
     print("\nindependent datasets: error vs true demand, mean over 5 seeds")

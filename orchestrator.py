@@ -1,4 +1,4 @@
-"""The orchestrator loop and the models that can drive it (Part 5).
+"""The orchestrator loop and the models that can drive it (Part 6).
 
 The loop is small on purpose. A model reads the request and the tool results so far
 and replies with one JSON object: a tool call, or a final message. The loop runs the

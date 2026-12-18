@@ -1,6 +1,6 @@
-"""Part 3 comparison: train on 17 months, score on the last 7 (which hold a summer).
+"""Part 4 comparison: train on 17 months, score on the last 7 (which hold a summer).
 
-Writes results/part3_*.csv. Run: python3 run_comparison.py
+Writes results/part4_*.csv. Run: python3 run_comparison.py
 """
 from pathlib import Path
 
@@ -80,8 +80,8 @@ def main():
 
     scores = pd.concat(scores, ignore_index=True)
     effects = pd.concat(effects)
-    scores.to_csv(out / "part3_scores.csv", index=False)
-    effects.to_csv(out / "part3_effects.csv")
+    scores.to_csv(out / "part4_scores.csv", index=False)
+    effects.to_csv(out / "part4_effects.csv")
 
     planted = pd.DataFrame({
         "water": {"per_degree_c_pct": 100 * (np.exp(0.045) - 1), "promo_pct": 25.0},
@@ -94,7 +94,7 @@ def main():
           f"in test {test['sold_out'].mean():.1%}")
     print(scores.to_string(index=False))
     seeds = across_seeds()
-    seeds.to_csv(out / "part3_seeds.csv", index=False)
+    seeds.to_csv(out / "part4_seeds.csv", index=False)
     print("\nFive fresh datasets (all days): min to max")
     summary = seeds.groupby("method", sort=False).agg(["min", "max"]).drop(columns="seed")
     print(summary.to_string())

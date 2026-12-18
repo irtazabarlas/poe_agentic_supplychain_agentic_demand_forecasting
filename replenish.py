@@ -1,4 +1,4 @@
-"""From forecast to order: ordering policies, a digital twin and a plan checker (Part 4).
+"""From forecast to order: ordering policies, a digital twin and a plan checker (Parts 4 and 5).
 
 The pieces an orchestrating agent would call, each a plain function:
 
